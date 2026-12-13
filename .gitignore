@@ -1,0 +1,46 @@
+# ---------- Secrets (never commit these) ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Node / React (frontend) ----------
+node_modules/
+dist/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Python (backend) ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---------- AI models and audio ----------
+models/
+*.bin
+*.pt
+*.onnx
+*.gguf
+*.safetensors
+uploads/
+*.wav
+*.mp3
+*.webm
+
+# ---------- Logs ----------
+logs/
+*.log
+
+# ---------- Mac / editors ----------
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
