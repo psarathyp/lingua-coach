@@ -1,1 +1,54 @@
-# lingua-coach
+# Lingua Coach
+
+Lingua Coach is a language training web app I'm building one step at a time, mostly to learn how the pieces fit together. The plan is an AI conversation partner, grammar and writing feedback, vocabulary flashcards, and speech and pronunciation practice. It starts with English for non-native speakers and a few European languages.
+
+## Stack
+
+- **Frontend:** React with TypeScript, built with Vite
+- **Backend:** Python with FastAPI
+- **AI:** a mix of a hosted LLM and open-source models (Whisper for speech, among others)
+
+## Project layout
+
+```
+lingua-coach/
+├── frontend/   React + TypeScript app (Vite)
+├── backend/    FastAPI server
+└── .github/    Automation, including the changelog below
+```
+
+## Running it locally
+
+You need two terminals, one for each half of the app.
+
+**Backend** (runs on http://127.0.0.1:8000)
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+fastapi dev main.py
+```
+
+The interactive API docs are at http://127.0.0.1:8000/docs.
+
+**Frontend** (runs on http://localhost:5173)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## What works so far
+
+- Flashcards that flip between a word and its meaning, with previous and next buttons
+- A backend endpoint, `GET /api/cards`, that returns the word list as JSON
+
+## Changelog
+
+This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
+
+<!-- CHANGELOG:START -->
+<!-- CHANGELOG:END -->
