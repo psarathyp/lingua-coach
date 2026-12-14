@@ -1,0 +1,50 @@
+.flashcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.card-face {
+  width: 320px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 2px solid #aa3bff;
+  border-radius: 16px;
+  background: white;
+  color: #222;
+  cursor: pointer;
+  font: inherit;
+}
+
+.word {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.meaning {
+  font-size: 26px;
+}
+
+.example {
+  font-size: 16px;
+  font-style: italic;
+  color: #666;
+}
+
+.progress,
+.hint {
+  color: #888;
+  font-size: 14px;
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
