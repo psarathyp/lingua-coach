@@ -16,6 +16,7 @@ CARDS = [
     Card(word="le livre", meaning="the book", example="J'aime ce livre."),
     Card(word="manger", meaning="to eat", example="Nous mangeons à midi."),
     Card(word="la gare", meaning="the train station", example="La gare est près d’ici."),
+    Card(word="le chat", meaning="the cat", example="Le chat dort.")
 ]
 
 

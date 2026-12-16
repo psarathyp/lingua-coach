@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import './Flashcard.css';
 
 type Card = {
@@ -7,19 +7,43 @@ type Card = {
     example: string;
 }
 
-const cards: Card[] = [
-    { word: 'bonjour', meaning: 'hello', example: 'Bonjour, comment ça va ?' },
-    { word: 'merci', meaning: 'thank you', example: 'Merci beaucoup !' },
-    { word: 'le livre', meaning: 'the book', example: "J'aime ce livre." },
-    { word: 'manger', meaning: 'to eat', example: 'Nous mangeons à midi.' },
-    { word: 'la gare', meaning: 'the train station', example: 'La gare est près d’ici.' },
-];
 
 function Flashcard() {
+
+
+    const [cards, setCards] = useState<Card[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+    
     const [index, setIndex] = useState(0);
     const [flipped, setFlipped] = useState(false);
 
-    const card = cards[index];
+    useEffect(() => {
+        fetch('/api/cards')
+        .then((response) => {
+            if (!response.ok) {
+            throw new Error(`Server answered ${response.status}`)
+            }
+            return response.json()
+        })
+        .then((data: Card[]) => setCards(data))
+        .catch((err: Error) => setError(err.message))
+        .finally(() => setLoading(false))
+    }, [])
+
+    if (loading) {
+        return <p>Loading cards…</p>
+    }
+
+    if (error) {
+        return <p className="error">Couldn't load cards: {error}</p>
+    }
+
+    if (cards.length === 0) {
+        return <p>No cards yet.</p>
+    }
+
+    const card = cards[index]
 
     function goNext() {
         setIndex((index + 1) % cards.length);
