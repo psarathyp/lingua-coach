@@ -51,6 +51,12 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-16 · connect front and back ends ([#3](https://github.com/psarathyp/lingua-coach/pull/3))
+Merged by @psarathyp
+
+Commits:
+- connect front and back ends
+
 ### 2026-12-15 · added FastAPI backend ([#2](https://github.com/psarathyp/lingua-coach/pull/2))
 Merged by @psarathyp
 
