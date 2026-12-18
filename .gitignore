@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+*/.env.*
 
 # ---------- Node / React (frontend) ----------
 node_modules/
