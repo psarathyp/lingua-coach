@@ -51,6 +51,16 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-18 · chat window added ([#5](https://github.com/psarathyp/lingua-coach/pull/5))
+Merged by @psarathyp
+
+* Adds a Conversation tab with a chat window. 
+* Messages are kept in state and the full history is sent to POST /api/chat on each turn. 
+* Includes a language picker, a 'New conversation' button, a typing indicator, auto-scroll, and error messages from the backend.
+
+Commits:
+- chat window added
+
 ### 2026-12-18 · connect backend and frontend ([#4](https://github.com/psarathyp/lingua-coach/pull/4))
 Merged by @psarathyp
 
