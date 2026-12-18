@@ -51,6 +51,15 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-18 · connect backend and frontend ([#4](https://github.com/psarathyp/lingua-coach/pull/4))
+Merged by @psarathyp
+
+* Adds POST /api/chat, which sends the conversation to OpenAI (gpt-5.4-mini) with a tutor system prompt and returns the reply. 
+* The API key is read from backend/.env, which is gitignored; .env.example lists the required settings.
+
+Commits:
+- connect backend and frontend
+
 ### 2026-12-16 · connect front and back ends ([#3](https://github.com/psarathyp/lingua-coach/pull/3))
 Merged by @psarathyp
 
