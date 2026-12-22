@@ -51,6 +51,15 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-22 · corrective feedback with llm ([#6](https://github.com/psarathyp/lingua-coach/pull/6))
+Merged by @psarathyp
+
+* Adds POST /api/feedback, which uses OpenAI structured output (text_format=Feedback) to return a corrected sentence and a list of mistakes with explanations. 
+* The chat checks each user message alongside the tutor request and shows the result under the bubble in a new FeedbackNote component.
+
+Commits:
+- corrective feedback with llm
+
 ### 2026-12-18 · chat window added ([#5](https://github.com/psarathyp/lingua-coach/pull/5))
 Merged by @psarathyp
 
