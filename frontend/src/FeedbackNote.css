@@ -1,0 +1,41 @@
+.feedback {
+  max-width: 75%;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.feedback.muted {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.feedback.ok {
+  color: #2e9e5b;
+}
+
+.feedback.fix {
+  padding: 8px 12px;
+  border-left: 3px solid #e0a100;
+  background: rgba(224, 161, 0, 0.1);
+  border-radius: 6px;
+  color: var(--text-h);
+  text-align: left;
+}
+
+.feedback .corrected {
+  font-weight: 600;
+}
+
+.feedback ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.feedback li + li {
+  margin-top: 4px;
+}
+
+.feedback .explanation {
+  color: var(--text);
+}
