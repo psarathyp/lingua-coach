@@ -43,6 +43,23 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     reply: str
 
+# A mistake contains the original text, the correction, and an explanation.
+class Mistake(BaseModel):
+    original: str
+    correction: str
+    explanation: str
+
+# Feedback contains information about the correctness of a response and any corrections.
+class Feedback(BaseModel):
+    is_correct: bool
+    corrected: str
+    mistakes: list[Mistake]
+
+# A feedback request contains the language and the text to be evaluated.
+class FeedbackRequest(BaseModel):
+    language: str
+    text: str
+
 # The tutor instructions are a prompt that guides the AI's behavior in the chat.
 def tutor_instructions(language: str) -> str:
     return (
@@ -51,6 +68,18 @@ def tutor_instructions(language: str) -> str:
         "two or three at most. Keep the conversation going by asking a question back. "
         "If the learner makes a mistake, don't lecture: just use the correct form "
         "naturally in your reply."
+    )
+
+# The feedback instructions are a prompt that guides the AI's behavior in evaluating a learner's text.
+def feedback_instructions(language: str) -> str:
+    return (
+        f"You are a {language} teacher checking one sentence written by a learner. "
+        "Correct real mistakes only: grammar, spelling, accents, and wrong word choice. "
+        "Ignore a missing capital letter or final full stop, since this is a chat. "
+        "If the text is already correct, set is_correct to true, copy the text into "
+        "corrected unchanged, and leave mistakes empty. "
+        "For each mistake, give the wrong part as written, the corrected part, and a "
+        "one-sentence explanation in English that a beginner can follow."
     )
 
 
@@ -80,3 +109,24 @@ def chat(request: ChatRequest) -> ChatResponse:
         raise HTTPException(status_code=502, detail=f"AI service error: {err}")
 
     return ChatResponse(reply=response.output_text)
+
+@app.post("/api/feedback")
+def feedback(request: FeedbackRequest) -> Feedback:
+    text = request.text.strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="Send some text to check.")
+
+    try:
+        response = client.responses.parse(
+            model=MODEL,
+            instructions=feedback_instructions(request.language),
+            input=text,
+            text_format=Feedback,
+        )
+    except OpenAIError as err:
+        raise HTTPException(status_code=502, detail=f"AI service error: {err}")
+
+    if response.output_parsed is None:
+        raise HTTPException(status_code=502, detail="The AI didn't return any feedback.")
+
+    return response.output_parsed

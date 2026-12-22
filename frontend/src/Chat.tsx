@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import FeedbackNote from './FeedbackNote'
+import type { Feedback, Message } from './types'
 import './Chat.css'
-
-type Message = {
-  role: 'user' | 'assistant'
-  content: string
-}
 
 const LANGUAGES = ['French', 'Spanish', 'German', 'Italian', 'English']
 
@@ -33,23 +30,51 @@ function Chat() {
     startNewConversation()
   }
 
+  async function requestFeedback(messageId: string, text: string) {
+    let feedback: Feedback | undefined
+    try {
+      const response = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ language, text }),
+      })
+      if (response.ok) {
+        feedback = await response.json()
+      }
+    } catch {
+      // network problem: handled below the same way as a bad response
+    }
+
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === messageId ? { ...m, feedback, feedbackFailed: !feedback } : m,
+      ),
+    )
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault() // stop the browser from reloading the page
 
     const text = draft.trim()
     if (!text || sending) return
 
-    const updated: Message[] = [...messages, { role: 'user', content: text }]
+    const userMessage: Message = { id: crypto.randomUUID(), role: 'user', content: text }
+    const updated = [...messages, userMessage]
     setMessages(updated)
     setDraft('')
     setSending(true)
     setError(null)
 
+    requestFeedback(userMessage.id, text) // runs alongside the chat request
+
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ language, messages: updated }),
+        body: JSON.stringify({
+          language,
+          messages: updated.map(({ role, content }) => ({ role, content })),
+        }),
       })
 
       const data = await response.json().catch(() => ({}))
@@ -60,7 +85,8 @@ function Chat() {
         throw new Error(detail)
       }
 
-      setMessages([...updated, { role: 'assistant', content: data.reply }])
+      const reply: Message = { id: crypto.randomUUID(), role: 'assistant', content: data.reply }
+      setMessages((prev) => [...prev, reply])
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong')
     } finally {
@@ -100,9 +126,12 @@ function Chat() {
           <p className="chat-empty">Say hello in {language} to start.</p>
         )}
 
-        {messages.map((message, i) => (
-          <div key={i} className={`bubble ${message.role}`}>
-            {message.content}
+        {messages.map((message) => (
+          <div key={message.id} className={`turn ${message.role}`}>
+            <div className={`bubble ${message.role}`}>{message.content}</div>
+            {message.role === 'user' && (
+              <FeedbackNote feedback={message.feedback} failed={message.feedbackFailed} />
+            )}
           </div>
         ))}
 
