@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import type { Dispatch, SetStateAction } from 'react';
 import './Flashcard.css';
 
 type Card = {
@@ -7,15 +8,16 @@ type Card = {
     example: string;
 }
 
+type FlashcardProps = {
+  index: number
+  setIndex: Dispatch<SetStateAction<number>>
+}
 
-function Flashcard() {
-
+function Flashcard({ index, setIndex }: FlashcardProps) {
 
     const [cards, setCards] = useState<Card[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    
-    const [index, setIndex] = useState(0);
     const [flipped, setFlipped] = useState(false);
 
     useEffect(() => {

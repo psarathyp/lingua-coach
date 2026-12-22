@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { Dispatch, FormEvent, SetStateAction } from 'react'
 import FeedbackNote from './FeedbackNote'
 import type { Feedback, Message } from './types'
 import './Chat.css'
 
-const LANGUAGES = ['French', 'Spanish', 'German', 'Italian', 'English']
+type ChatProps = {
+  language: string
+  onLanguageChange: (value: string) => void
+  languages: string[]
+  messages: Message[]
+  setMessages: Dispatch<SetStateAction<Message[]>>
+}
 
-function Chat() {
-  const [language, setLanguage] = useState('French')
-  const [messages, setMessages] = useState<Message[]>([])
+function Chat({ language, onLanguageChange, languages, messages, setMessages }: ChatProps) {
   const [draft, setDraft] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -26,7 +30,7 @@ function Chat() {
   }
 
   function changeLanguage(newLanguage: string) {
-    setLanguage(newLanguage)
+    onLanguageChange(newLanguage)
     startNewConversation()
   }
 
@@ -104,7 +108,7 @@ function Chat() {
             onChange={(e) => changeLanguage(e.target.value)}
             disabled={sending}
           >
-            {LANGUAGES.map((lang) => (
+            {languages.map((lang) => (
               <option key={lang} value={lang}>
                 {lang}
               </option>
