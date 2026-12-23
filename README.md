@@ -51,6 +51,14 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-22 · changes for state retain ([#7](https://github.com/psarathyp/lingua-coach/pull/7))
+Merged by @psarathyp
+
+* Moves messages and language state from Chat up to App and passes them down as props, so switching between Flashcards and Conversation no longer clears the chat
+
+Commits:
+- changes for state retain
+
 ### 2026-12-22 · corrective feedback with llm ([#6](https://github.com/psarathyp/lingua-coach/pull/6))
 Merged by @psarathyp
 
