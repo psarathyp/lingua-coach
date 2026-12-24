@@ -130,3 +130,17 @@ def feedback(request: FeedbackRequest) -> Feedback:
         raise HTTPException(status_code=502, detail="The AI didn't return any feedback.")
 
     return response.output_parsed
+
+@app.post("/api/cards")
+def add_card(card: Card) -> Card:
+    word = card.word.strip()
+    if not word:
+        raise HTTPException(status_code=400, detail="A Card needs a word.")
+
+    if any(existing.word.lower() == word.lower() for existing in CARDS):
+        raise HTTPException(status_code=409, detail=f"A Card for '{word}' already exists.")
+
+    new_card = Card(word=word, meaning=card.meaning.strip(), example=card.example.strip())
+
+    CARDS.append(new_card)
+    return new_card

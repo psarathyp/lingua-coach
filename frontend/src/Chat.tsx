@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
 import FeedbackNote from './FeedbackNote'
-import type { Feedback, Message } from './types'
+import type { Card, Feedback, Message, Mistake, SaveResult } from './types'
 import './Chat.css'
 
 type ChatProps = {
@@ -54,6 +54,27 @@ function Chat({ language, onLanguageChange, languages, messages, setMessages }: 
         m.id === messageId ? { ...m, feedback, feedbackFailed: !feedback } : m,
       ),
     )
+  }
+
+  async function saveMistake(mistake: Mistake, corrected: string): Promise<SaveResult> {
+    const card: Card = {
+      word: mistake.correction,
+      meaning: mistake.explanation,
+      example: corrected,
+    }
+
+    try {
+      const response = await fetch('/api/cards', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(card),
+      })
+      if (response.ok) return 'saved'
+      if (response.status === 409) return 'duplicate'
+      return 'error'
+    } catch {
+      return 'error'
+    }
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -134,7 +155,11 @@ function Chat({ language, onLanguageChange, languages, messages, setMessages }: 
           <div key={message.id} className={`turn ${message.role}`}>
             <div className={`bubble ${message.role}`}>{message.content}</div>
             {message.role === 'user' && (
-              <FeedbackNote feedback={message.feedback} failed={message.feedbackFailed} />
+               <FeedbackNote
+                feedback={message.feedback}
+                failed={message.feedbackFailed}
+                onSave={saveMistake}
+              />
             )}
           </div>
         ))}
