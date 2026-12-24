@@ -51,6 +51,13 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-24 · Save mistakes as cards ([#8](https://github.com/psarathyp/lingua-coach/pull/8))
+Merged by @psarathyp
+
+Commits:
+- mistakes as feedback cards
+- Lift cards into App: card count on tab, saved state derived from card…
+
 ### 2026-12-22 · changes for state retain ([#7](https://github.com/psarathyp/lingua-coach/pull/7))
 Merged by @psarathyp
 
