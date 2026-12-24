@@ -17,3 +17,11 @@ export type Message = {
   feedback?: Feedback
   feedbackFailed?: boolean
 }
+
+export type Card = {
+  word: string
+  meaning: string
+  example: string
+}
+
+export type SaveResult = 'saved' | 'duplicate' | 'error'

@@ -1,12 +1,9 @@
 import { useState, useEffect } from "react";
 import type { Dispatch, SetStateAction } from 'react';
+import type {Card} from './types';
 import './Flashcard.css';
 
-type Card = {
-    word: string;
-    meaning: string;
-    example: string;
-}
+
 
 type FlashcardProps = {
   index: number
