@@ -1,18 +1,17 @@
 import { useState } from 'react'
-import type { Feedback, Mistake, SaveResult } from './types'
+import type { Feedback } from './types'
 import './FeedbackNote.css'
-
-type SaveStatus = 'saving' | SaveResult
 
 type FeedbackNoteProps = {
   feedback?: Feedback
   failed?: boolean
-  onSave: (mistake: Mistake, corrected: string) => Promise<SaveResult>
+  saved: boolean
+  onSave: () => Promise<boolean>
 }
 
-function FeedbackNote({ feedback, failed, onSave }: FeedbackNoteProps) {
-  // One save status per mistake, keyed by its position in the list.
-  const [status, setStatus] = useState<Record<number, SaveStatus>>({})
+function FeedbackNote({ feedback, failed, saved, onSave }: FeedbackNoteProps) {
+  const [saving, setSaving] = useState(false)
+  const [saveFailed, setSaveFailed] = useState(false)
 
   if (failed) {
     return <div className="feedback muted">Couldn't check this message.</div>
@@ -26,38 +25,30 @@ function FeedbackNote({ feedback, failed, onSave }: FeedbackNoteProps) {
     return <div className="feedback ok">✓ Looks good</div>
   }
 
-  async function handleSave(mistake: Mistake, i: number, corrected: string) {
-    setStatus((prev) => ({ ...prev, [i]: 'saving' }))
-    const result = await onSave(mistake, corrected)
-    setStatus((prev) => ({ ...prev, [i]: result }))
-  }
-
-  function renderSave(mistake: Mistake, i: number, corrected: string) {
-    const current = status[i]
-
-    if (current === 'saved') return <span className="save-done">✓ Saved</span>
-    if (current === 'duplicate') return <span className="save-done">Already in flashcards</span>
-
-    return (
-      <button
-        type="button"
-        className="save"
-        disabled={current === 'saving'}
-        onClick={() => handleSave(mistake, i, corrected)}
-      >
-        {current === 'saving' ? 'Saving…' : current === 'error' ? 'Retry' : '+ Flashcard'}
-      </button>
-    )
+  async function handleSave() {
+    setSaving(true)
+    setSaveFailed(false)
+    const ok = await onSave()
+    setSaving(false)
+    setSaveFailed(!ok)
   }
 
   return (
     <div className="feedback fix">
-      <div className="corrected">✎ {feedback.corrected}</div>
+      <div className="corrected">
+        ✎ {feedback.corrected}{' '}
+        {saved ? (
+          <span className="save-done">✓ In flashcards</span>
+        ) : (
+          <button type="button" className="save" disabled={saving} onClick={handleSave}>
+            {saving ? 'Saving…' : saveFailed ? 'Retry' : '+ Flashcard'}
+          </button>
+        )}
+      </div>
       <ul>
         {feedback.mistakes.map((mistake, i) => (
           <li key={i}>
-            <s>{mistake.original}</s> → <strong>{mistake.correction}</strong>{' '}
-            {renderSave(mistake, i, feedback.corrected)}
+            <s>{mistake.original}</s> → <strong>{mistake.correction}</strong>
             <div className="explanation">{mistake.explanation}</div>
           </li>
         ))}

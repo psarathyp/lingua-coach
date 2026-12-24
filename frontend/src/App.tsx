@@ -1,7 +1,8 @@
-import { useState, type Dispatch, type SetStateAction } from 'react'
+import { useEffect, useState } from 'react'
 import Chat from './Chat'
 import Flashcard from './Flashcard'
-import type { Message } from './types'
+import { sameWord } from './types'
+import type { Card, Message } from './types'
 import './App.css'
 
 type View = 'flashcards' | 'chat'
@@ -22,18 +23,32 @@ function isLanguage(value: string): value is Language {
 
 function App() {
   const [view, setView] = useState<View>('chat')
-  const [cardIndex, setCardIndex] = useState(0)
 
   // Lifted up from Chat, so the conversation survives switching tabs.
   const [language, setLanguage] = useState<Language>(LANGUAGES.French)
   const [messages, setMessages] = useState<Message[]>([])
+  const [cardIndex, setCardIndex] = useState(0)
 
-  // Keep Chat's string-based setter compatible while validating its values.
-  const setChatLanguage: Dispatch<SetStateAction<string>> = (action) => {
-    setLanguage((current) => {
-      const next = typeof action === 'function' ? action(current) : action
-      return isLanguage(next) ? next : current
-    })
+  // Lifted up from Flashcard, so the tab label and the chat can use them too.
+  const [cards, setCards] = useState<Card[]>([])
+  const [cardsLoading, setCardsLoading] = useState(true)
+  const [cardsError, setCardsError] = useState<string | null>(null)
+
+  useEffect(() => {
+    fetch('/api/cards')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Server answered ${response.status}`)
+        }
+        return response.json()
+      })
+      .then((data: Card[]) => setCards(data))
+      .catch((err: Error) => setCardsError(err.message))
+      .finally(() => setCardsLoading(false))
+  }, [])
+
+  function addCard(card: Card) {
+    setCards((prev) => (prev.some((c) => sameWord(c.word, card.word)) ? prev : [...prev, card]))
   }
 
   return (
@@ -45,7 +60,7 @@ function App() {
           className={view === 'flashcards' ? 'active' : ''}
           onClick={() => setView('flashcards')}
         >
-          Flashcards
+          Flashcards ({cards.length})
         </button>
         <button
           className={view === 'chat' ? 'active' : ''}
@@ -56,7 +71,13 @@ function App() {
       </nav>
 
       {view === 'flashcards' ? (
-        <Flashcard index={cardIndex} setIndex={setCardIndex} />
+        <Flashcard
+          cards={cards}
+          loading={cardsLoading}
+          error={cardsError}
+          index={cardIndex}
+          setIndex={setCardIndex}
+        />
       ) : (
         <Chat
           language={language}
@@ -66,6 +87,8 @@ function App() {
           languages={Object.values(LANGUAGES)}
           messages={messages}
           setMessages={setMessages}
+          cards={cards}
+          onCardSaved={addCard}
         />
       )}
     </main>
