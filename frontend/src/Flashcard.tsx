@@ -1,83 +1,68 @@
-import { useState, useEffect } from "react";
-import type { Dispatch, SetStateAction } from 'react';
-import type {Card} from './types';
-import './Flashcard.css';
-
-
+import { useState } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
+import type { Card } from './types'
+import './Flashcard.css'
 
 type FlashcardProps = {
+  cards: Card[]
+  loading: boolean
+  error: string | null
   index: number
   setIndex: Dispatch<SetStateAction<number>>
 }
 
-function Flashcard({ index, setIndex }: FlashcardProps) {
+function Flashcard({ cards, loading, error, index, setIndex }: FlashcardProps) {
+  const [flipped, setFlipped] = useState(false)
 
-    const [cards, setCards] = useState<Card[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-    const [flipped, setFlipped] = useState(false);
+  if (loading) {
+    return <p>Loading cards…</p>
+  }
 
-    useEffect(() => {
-        fetch('/api/cards')
-        .then((response) => {
-            if (!response.ok) {
-            throw new Error(`Server answered ${response.status}`)
-            }
-            return response.json()
-        })
-        .then((data: Card[]) => setCards(data))
-        .catch((err: Error) => setError(err.message))
-        .finally(() => setLoading(false))
-    }, [])
+  if (error) {
+    return <p className="error">Couldn't load cards: {error}</p>
+  }
 
-    if (loading) {
-        return <p>Loading cards…</p>
-    }
+  if (cards.length === 0) {
+    return <p>No cards yet.</p>
+  }
 
-    if (error) {
-        return <p className="error">Couldn't load cards: {error}</p>
-    }
+  const card = cards[index]
 
-    if (cards.length === 0) {
-        return <p>No cards yet.</p>
-    }
+  function goNext() {
+    setIndex((index + 1) % cards.length)
+    setFlipped(false)
+  }
 
-    const card = cards[index]
+  function goPrevious() {
+    setIndex((index - 1 + cards.length) % cards.length)
+    setFlipped(false)
+  }
 
-    function goNext() {
-        setIndex((index + 1) % cards.length);
-        setFlipped(false);
-    }
+  return (
+    <section className="flashcard">
+      <p className="progress">
+        Card {index + 1} of {cards.length}
+      </p>
 
-    function goPrev() {
-        setIndex((index - 1 + cards.length) % cards.length);
-        setFlipped(false);
-    }
+      <button className="card-face" onClick={() => setFlipped(!flipped)}>
+        {flipped ? (
+          <>
+            <span className="meaning">{card.meaning}</span>
+            <span className="example">{card.example}</span>
+          </>
+        ) : (
+          <span className="word">{card.word}</span>
+        )}
+      </button>
 
-    return (
-        <section className="flashcard">
-                <p className="progress">
-                    Card {index + 1} of {cards.length}
-                </p>
+      <p className="hint">Click the card to flip it</p>
 
-            <button className="card-face" onClick={() => setFlipped(!flipped)}>
-                {flipped ? (
-                    <>
-                        <span className="meaning">{card.meaning}</span>
-                        <span className="example">{card.example}</span>
-                    </>
-                ) : (
-                    <span className="word">{card.word}</span>
-                )}
-            </button>
-            <p className="hint">Click the card to flip it</p>
-            <div className="controls">
-                <button onClick={goNext}>Next</button>
-                <button onClick={goPrev}>Previous</button>
-            </div>
-
-        </section>
-    )
-
+      <div className="controls">
+        <button onClick={goPrevious}>← Previous</button>
+        <button onClick={goNext}>Next →</button>
+      </div>
+    </section>
+  )
 }
+
 export default Flashcard

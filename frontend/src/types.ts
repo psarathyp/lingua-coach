@@ -24,4 +24,7 @@ export type Card = {
   example: string
 }
 
-export type SaveResult = 'saved' | 'duplicate' | 'error'
+// Two cards are the same if their fronts match, ignoring capitals and spaces.
+export function sameWord(a: string, b: string) {
+  return a.trim().toLowerCase() === b.trim().toLowerCase()
+}

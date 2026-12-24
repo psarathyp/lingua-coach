@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
 import FeedbackNote from './FeedbackNote'
-import type { Card, Feedback, Message, Mistake, SaveResult } from './types'
+import { sameWord } from './types'
+import type { Card, Feedback, Message } from './types'
 import './Chat.css'
 
 type ChatProps = {
@@ -10,9 +11,19 @@ type ChatProps = {
   languages: string[]
   messages: Message[]
   setMessages: Dispatch<SetStateAction<Message[]>>
+  cards: Card[]
+  onCardSaved: (card: Card) => void
 }
 
-function Chat({ language, onLanguageChange, languages, messages, setMessages }: ChatProps) {
+function Chat({
+  language,
+  onLanguageChange,
+  languages,
+  messages,
+  setMessages,
+  cards,
+  onCardSaved,
+}: ChatProps) {
   const [draft, setDraft] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -56,12 +67,22 @@ function Chat({ language, onLanguageChange, languages, messages, setMessages }: 
     )
   }
 
-  async function saveMistake(mistake: Mistake, corrected: string): Promise<SaveResult> {
-    const card: Card = {
-      word: mistake.correction,
-      meaning: mistake.explanation,
-      example: corrected,
+  // One card per corrected sentence: the front is the whole sentence,
+  // the back lists what was fixed and why.
+  function cardFromFeedback(feedback: Feedback): Card {
+    return {
+      word: feedback.corrected,
+      meaning: feedback.mistakes.map((m) => `${m.original} → ${m.correction}`).join('; '),
+      example: feedback.mistakes.map((m) => m.explanation).join(' '),
     }
+  }
+
+  function isSaved(feedback?: Feedback) {
+    return !!feedback && cards.some((card) => sameWord(card.word, feedback.corrected))
+  }
+
+  async function saveCorrection(feedback: Feedback): Promise<boolean> {
+    const card = cardFromFeedback(feedback)
 
     try {
       const response = await fetch('/api/cards', {
@@ -69,11 +90,14 @@ function Chat({ language, onLanguageChange, languages, messages, setMessages }: 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(card),
       })
-      if (response.ok) return 'saved'
-      if (response.status === 409) return 'duplicate'
-      return 'error'
+      // 409 means the backend already has it, which is fine too.
+      if (response.ok || response.status === 409) {
+        onCardSaved(card)
+        return true
+      }
+      return false
     } catch {
-      return 'error'
+      return false
     }
   }
 
@@ -155,10 +179,11 @@ function Chat({ language, onLanguageChange, languages, messages, setMessages }: 
           <div key={message.id} className={`turn ${message.role}`}>
             <div className={`bubble ${message.role}`}>{message.content}</div>
             {message.role === 'user' && (
-               <FeedbackNote
+              <FeedbackNote
                 feedback={message.feedback}
                 failed={message.feedbackFailed}
-                onSave={saveMistake}
+                saved={isSaved(message.feedback)}
+                onSave={() => saveCorrection(message.feedback!)}
               />
             )}
           </div>
