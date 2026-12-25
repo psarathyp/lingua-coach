@@ -1,4 +1,5 @@
 fastapi[standard]
-pydantic
 openai
 python-dotenv
+sqlmodel
+psycopg[binary]
