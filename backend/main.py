@@ -1,66 +1,110 @@
 import os
-from typing import Literal
+from collections.abc import Iterator
+from contextlib import asynccontextmanager
+from typing import Annotated, Literal
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from openai import OpenAI, OpenAIError
 from pydantic import BaseModel
+from sqlmodel import Field, Session, SQLModel, create_engine, func, select
 
 load_dotenv()  # reads backend/.env into environment variables
 
+# ---------- Database ----------
 
-app = FastAPI(title="Lingua Coach API")
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///lingua.db")
+# SQLite needs one extra setting to work with FastAPI's threads; Postgres doesn't.
+connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+engine = create_engine(DATABASE_URL, connect_args=connect_args)
 
-client = OpenAI()  # picks up OPENAI_API_KEY from the environment
-MODEL = os.getenv("OPENAI_MODEL", "gpt-5.4-mini")
+class Card(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    word: str = Field(index=True)
+    meaning: str
+    example: str
 
-class Card(BaseModel):
+
+class CardCreate(SQLModel):
     word: str
     meaning: str
     example: str
 
 
-CARDS = [
-    Card(word="bonjour", meaning="hello", example="Bonjour, comment ça va ?"),
-    Card(word="merci", meaning="thank you", example="Merci beaucoup !"),
-    Card(word="le livre", meaning="the book", example="J'aime ce livre."),
-    Card(word="manger", meaning="to eat", example="Nous mangeons à midi."),
-    Card(word="la gare", meaning="the train station", example="La gare est près d’ici."),
-    Card(word="le chat", meaning="the cat", example="Le chat dort.")
+STARTER_CARDS = [
+    CardCreate(word="bonjour", meaning="hello", example="Bonjour, comment ça va ?"),
+    CardCreate(word="merci", meaning="thank you", example="Merci beaucoup !"),
+    CardCreate(word="le livre", meaning="the book", example="J'aime ce livre."),
+    CardCreate(word="manger", meaning="to eat", example="Nous mangeons à midi."),
+    CardCreate(word="la gare", meaning="the train station", example="La gare est près d’ici."),
 ]
 
-# A chat message is limited to learner and tutor turns.
+
+def add_starter_cards(session: Session) -> None:
+    """Fill an empty database with a few cards so the app has something to show."""
+    if session.exec(select(Card)).first() is None:
+        for starter in STARTER_CARDS:
+            session.add(Card.model_validate(starter))
+        session.commit()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Runs once when the server starts.
+    SQLModel.metadata.create_all(engine)  # create tables that don't exist yet
+    with Session(engine) as session:
+        add_starter_cards(session)
+    yield
+
+
+def get_session() -> Iterator[Session]:
+    with Session(engine) as session:
+        yield session
+
+
+SessionDep = Annotated[Session, Depends(get_session)]
+
+
+app = FastAPI(title="Lingua Coach API", lifespan=lifespan)
+
+client = OpenAI()  # picks up OPENAI_API_KEY from the environment
+MODEL = os.getenv("OPENAI_MODEL", "gpt-5.4-mini")
+
+
+# ---------- Chat and feedback models ----------
+
+
 class ChatMessage(BaseModel):
     role: Literal["user", "assistant"]
     content: str
 
-# A chat request contains the language and a list of messages.
+
 class ChatRequest(BaseModel):
     language: str
     messages: list[ChatMessage]
 
-# A chat response contains the tutor's reply.
+
 class ChatResponse(BaseModel):
     reply: str
 
-# A mistake contains the original text, the correction, and an explanation.
+
 class Mistake(BaseModel):
     original: str
     correction: str
     explanation: str
 
-# Feedback contains information about the correctness of a response and any corrections.
+
 class Feedback(BaseModel):
     is_correct: bool
     corrected: str
     mistakes: list[Mistake]
 
-# A feedback request contains the language and the text to be evaluated.
+
 class FeedbackRequest(BaseModel):
     language: str
     text: str
 
-# The tutor instructions are a prompt that guides the AI's behavior in the chat.
+
 def tutor_instructions(language: str) -> str:
     return (
         f"You are a friendly conversation partner helping someone practise {language}. "
@@ -70,7 +114,7 @@ def tutor_instructions(language: str) -> str:
         "naturally in your reply."
     )
 
-# The feedback instructions are a prompt that guides the AI's behavior in evaluating a learner's text.
+
 def feedback_instructions(language: str) -> str:
     return (
         f"You are a {language} teacher checking one sentence written by a learner. "
@@ -83,17 +127,16 @@ def feedback_instructions(language: str) -> str:
     )
 
 
-# Health check endpoint.
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
 
-# Cards endpoint that returns a list of Card objects.
-@app.get("/api/cards")
-def get_cards() -> list[Card]:
-    return CARDS
 
-# Chat endpoint that takes a ChatRequest and returns a ChatResponse.
+@app.get("/api/cards")
+def get_cards(session: SessionDep) -> list[Card]:
+    return list(session.exec(select(Card).order_by(Card.id)))
+
+
 @app.post("/api/chat")
 def chat(request: ChatRequest) -> ChatResponse:
     if not request.messages:
@@ -109,6 +152,7 @@ def chat(request: ChatRequest) -> ChatResponse:
         raise HTTPException(status_code=502, detail=f"AI service error: {err}")
 
     return ChatResponse(reply=response.output_text)
+
 
 @app.post("/api/feedback")
 def feedback(request: FeedbackRequest) -> Feedback:
@@ -131,16 +175,19 @@ def feedback(request: FeedbackRequest) -> Feedback:
 
     return response.output_parsed
 
-@app.post("/api/cards")
-def add_card(card: Card) -> Card:
+
+@app.post("/api/cards", status_code=201)
+def add_card(card: CardCreate, session: SessionDep) -> Card:
     word = card.word.strip()
     if not word:
-        raise HTTPException(status_code=400, detail="A Card needs a word.")
+        raise HTTPException(status_code=400, detail="A card needs a word.")
 
-    if any(existing.word.lower() == word.lower() for existing in CARDS):
-        raise HTTPException(status_code=409, detail=f"A Card for '{word}' already exists.")
+    existing = session.exec(select(Card).where(func.lower(Card.word) == word.lower())).first()
+    if existing:
+        raise HTTPException(status_code=409, detail=f"'{word}' is already in your flashcards.")
 
     new_card = Card(word=word, meaning=card.meaning.strip(), example=card.example.strip())
-
-    CARDS.append(new_card)
+    session.add(new_card)
+    session.commit()
+    session.refresh(new_card)  # reload it so it has the id the database gave it
     return new_card
