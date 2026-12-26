@@ -7,7 +7,9 @@ from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException
 from openai import OpenAI, OpenAIError
 from pydantic import BaseModel
-from sqlmodel import Field, Session, SQLModel, create_engine, func, select
+
+from sqlmodel import Session, create_engine, func, select
+from models import Card, CardCreate
 
 load_dotenv()  # reads backend/.env into environment variables
 
@@ -17,18 +19,6 @@ DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///lingua.db")
 # SQLite needs one extra setting to work with FastAPI's threads; Postgres doesn't.
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(DATABASE_URL, connect_args=connect_args)
-
-class Card(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    word: str = Field(index=True)
-    meaning: str
-    example: str
-
-
-class CardCreate(SQLModel):
-    word: str
-    meaning: str
-    example: str
 
 
 STARTER_CARDS = [
@@ -50,8 +40,7 @@ def add_starter_cards(session: Session) -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Runs once when the server starts.
-    SQLModel.metadata.create_all(engine)  # create tables that don't exist yet
+    # Runs once when the server starts. Tables are created by Alembic migrations.
     with Session(engine) as session:
         add_starter_cards(session)
     yield
