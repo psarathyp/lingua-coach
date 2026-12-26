@@ -51,6 +51,16 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-26 · Containerization ([#9](https://github.com/psarathyp/lingua-coach/pull/9))
+Merged by @psarathyp
+
+* Containerization of all apps - backend, frontend and postgresql
+
+Commits:
+- containerization of all apps
+- updated sqlite login mode
+- Remove macOS-only Rolldown binding from package.json
+
 ### 2026-12-24 · Save mistakes as cards ([#8](https://github.com/psarathyp/lingua-coach/pull/8))
 Merged by @psarathyp
 
