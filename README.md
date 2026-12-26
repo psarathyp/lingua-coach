@@ -51,6 +51,16 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-26 · Add Alembic migrations and review schedule columns on cards ([#10](https://github.com/psarathyp/lingua-coach/pull/10))
+Merged by @psarathyp
+
+* Introduces Alembic. 
+* The first migration describes the existing card table (existing databases are stamped); the second adds due_at, interval_days, ease and repetitions with server defaults so existing cards are kept. 
+* Models move to models.py, create_all is removed, and the backend container runs alembic upgrade head on startup.
+
+Commits:
+- Add Alembic migrations and review schedule columns on cards
+
 ### 2026-12-26 · Containerization ([#9](https://github.com/psarathyp/lingua-coach/pull/9))
 Merged by @psarathyp
 
