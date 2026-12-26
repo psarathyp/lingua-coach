@@ -3,3 +3,4 @@ openai
 python-dotenv
 sqlmodel
 psycopg[binary]
+alembic
