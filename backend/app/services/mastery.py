@@ -9,7 +9,7 @@ without changing anything else.
 
 from sqlmodel import Session, select
 
-from models import Attempt, AttemptCreate, ConceptMastery, utc_now
+from app.models import Attempt, AttemptCreate, ConceptMastery, utc_now
 
 LEARNING_RATE = 0.3  # how far one attempt moves mastery: 0.3 means 30% of the gap
 

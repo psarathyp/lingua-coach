@@ -15,4 +15,4 @@ COPY . .
 EXPOSE 8000
 
 # fastapi dev reloads on code changes; --host 0.0.0.0 makes it reachable from outside the container.
-CMD ["fastapi", "dev", "main.py", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["fastapi", "dev", "app/main.py", "--host", "0.0.0.0", "--port", "8000"]
