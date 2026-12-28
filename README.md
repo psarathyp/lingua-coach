@@ -51,6 +51,16 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-28 · Split backend into app package: routers, models, services ([#13](https://github.com/psarathyp/lingua-coach/pull/13))
+Merged by @psarathyp
+
+* Refactor only, no behavior change. 
+* Splits main.py, models.py, mastery.py and curriculum.py into an app/ package: routers per area (cards, chat, curriculum, learner), models per area behind app.models, services for mastery, curriculum loading, prompts and seeding, plus config, database, deps and llm modules. 
+* Verified with an identical OpenAPI schema, alembic check (no changes) and all tests passing
+
+Commits:
+- Split backend into app package: routers, models, services
+
 ### 2026-12-28 · Add learner profile: levels, attempts, concept mastery, mastery servi… ([#12](https://github.com/psarathyp/lingua-coach/pull/12))
 Merged by @psarathyp
 
