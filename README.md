@@ -51,6 +51,18 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-28 · Add learner profile: levels, attempts, concept mastery, mastery servi… ([#12](https://github.com/psarathyp/lingua-coach/pull/12))
+Merged by @psarathyp
+
+* Adds learner, learnerlevel, attempt and conceptmastery tables (with migration). 
+* mastery.py updates concept mastery with an exponential moving average (rate 0.3) after each attempt. 
+* New endpoints: GET /api/learner and POST /api/attempts. 
+* A single default learner is created at startup, behind a get_current_learner dependency that login will replace later. 
+* First pytest suite: 9 tests covering the formula and record_attempt with an in-memory SQLite database
+
+Commits:
+- Add learner profile: levels, attempts, concept mastery, mastery servi…
+
 ### 2026-12-28 · Add curriculum as data: language, concept and example tables loaded f… ([#11](https://github.com/psarathyp/lingua-coach/pull/11))
 Merged by @psarathyp
 
