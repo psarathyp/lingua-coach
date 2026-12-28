@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
 import FeedbackNote from './FeedbackNote'
-import { sameWord } from './types'
-import type { Card, Feedback, Message } from './types'
+import { sameWord } from '../types'
+import type { Card, Feedback, Message } from '../types'
 import './Chat.css'
 
 type ChatProps = {
