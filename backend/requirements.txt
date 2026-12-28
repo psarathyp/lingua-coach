@@ -4,3 +4,4 @@ python-dotenv
 sqlmodel
 psycopg[binary]
 alembic
+pyyaml

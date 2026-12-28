@@ -1,0 +1,147 @@
+code: gn
+name: German
+
+concepts:
+  # ---------- A1 ----------
+- slug: greetings-introductions
+  level: A1
+  kind: function
+  name: Greetings and introductions
+  description: Saying hello and goodbye, giving your name, and asking someone theirs.
+  examples:
+    - text: "Guten Tag, ich heiße Sarah. Und wie heißen Sie?"
+      translation: "Good day, my name is Sarah. And what is your name?"
+    - text: "Hallo! Wie geht's?"
+      translation: "Hello! How are you?"
+    - text: "Auf Wiedersehen, bis morgen!"
+      translation: "Goodbye, see you tomorrow!"
+
+- slug: present-tense-articles
+  level: A1
+  kind: grammar
+  name: Present tense and basic articles
+  description: Conjugating regular verbs in the present tense (Präsens) and using nominative/accusative articles.
+  examples:
+    - text: "Ich trinke einen Kaffee."
+      translation: "I am drinking a coffee."
+    - text: "Der Mann kauft das Buch."
+      translation: "The man buys the book."
+    - text: "Wir wohnen in Berlin."
+      translation: "We live in Berlin."
+
+- slug: past-events-perfekt
+  level: A2
+  kind: grammar
+  name: Conversational past tense (Perfekt)
+  description: Talking about completed actions in the past using haben or sein with a past participle.
+  examples:
+    - text: "Gestern bin ich ins Kino gegangen."
+      translation: "Yesterday I went to the cinema."
+    - text: "Hast du die E-Mail schon gelesen?"
+      translation: "Have you read the email already?"
+    - text: "Wir haben am Wochenende viel gelernt."
+      translation: "We studied a lot over the weekend."
+
+- slug: giving-reasons-weil
+  level: A2
+  kind: function
+  name: Giving reasons and explanations
+  description: Explaining why you do something using subordinate clauses with weil (because).
+  examples:
+    - text: "Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte."
+      translation: "I am learning German because I want to work in Germany."
+    - text: "Er bleibt zu Hause, weil er krank ist."
+      translation: "He is staying home because he is sick."
+    - text: "Wir nehmen den Bus, weil es regnet."
+      translation: "We are taking the bus because it is raining."
+
+- slug: hypothetical-situations-konjunktiv-ii
+  level: B1
+  kind: grammar
+  name: Hypothetical situations and polite requests (Konjunktiv II)
+  description: Expressing wishes, unreal conditions, and polite requests using würde or subjunctive verb forms.
+  examples:
+    - text: "Wenn ich mehr Zeit hätte, würde ich öfter reisen."
+      translation: "If I had more time, I would travel more often."
+    - text: "Könnten Sie mir bitte helfen?"
+      translation: "Could you please help me?"
+    - text: "Ich wäre jetzt gern am Meer."
+      translation: "I would love to be at the sea right now."
+
+- slug: expressing-opinions-agreeing
+  level: B1
+  kind: function
+  name: Expressing opinions, agreement, and disagreement
+  description: Stating your point of view and reacting to other people's arguments in a discussion.
+  examples:
+    - text: "Meiner Meinung nach ist dieses Thema sehr wichtig."
+      translation: "In my opinion, this topic is very important."
+    - text: "Da stimme ich dir vollkommen zu."
+      translation: "I completely agree with you there."
+    - text: "Ich sehe das etwas anders als du."
+      translation: "I see that a bit differently than you."
+
+- slug: passive-voice-modals
+  level: B2
+  kind: grammar
+  name: Passive voice with modal verbs
+  description: Describing processes and obligations where the action is more important than the actor.
+  examples:
+    - text: "Das Problem muss bis morgen gelöst werden."
+      translation: "The problem must be solved by tomorrow."
+    - text: "Hier darf nicht geparkt werden."
+      translation: "Parking is not allowed here."
+    - text: "Der Vertrag konnte leider nicht unterschrieben werden."
+      translation: "Unfortunately, the contract could not be signed."
+
+- slug: structuring-arguments-conjunctions
+  level: B2
+  kind: function
+  name: Structuring complex arguments
+  description: Linking contrasting or proportional ideas using two-part conjunctions.
+  examples:
+    - text: "Je mehr man übt, desto besser spricht man die Sprache."
+      translation: "The more you practice, the better you speak the language."
+    - text: "Das Angebot ist sowohl preiswert als auch qualitativ hochwertig."
+      translation: "The offer is both inexpensive and high quality."
+    - text: "Einerseits spart es Zeit, andererseits kostet es mehr Geld."
+      translation: "On the one hand it saves time, on the other hand it costs more money."
+
+- slug: indirect-speech-konjunktiv-i
+  level: C1
+  kind: grammar
+  name: Indirect speech (Konjunktiv I)
+  description: Reporting statements objectively in journalism, academia, and formal contexts.
+  examples:
+    - text: "Der Minister erklärte, die Situation sei unter Kontrolle."
+      translation: "The minister stated that the situation was under control."
+    - text: "Die Studie zeigt, dass der Konsum gestiegen sei."
+      translation: "The study shows that consumption has reportedly risen."
+    - text: "Sie sagte, sie habe davon nichts gewusst."
+      translation: "She said she had known nothing about it."
+
+- slug: hedging-nuance-particles
+  level: C1
+  kind: function
+  name: Adding nuance and emotion with modal particles
+  description: Using unstressed particles (doch, halt, eben, ja) to convey attitude, surprise, or resignation.
+  examples:
+    - text: "Das kannst du doch nicht ernst meinen!"
+      translation: "You can't possibly be serious about that!"
+    - text: "Das ist halt so, da kann man nichts machen."
+      translation: "That's just how it is, there's nothing you can do about it."
+    - text: "Du sprichst ja schon fließend Deutsch!"
+      translation: "Why, you already speak fluent German!"
+
+- slug: idiomatic-precision-register
+  level: C2
+  kind: function
+  name: Stylistic precision and idiomatic mastery
+  description: Deploying formal bureaucratic language, literary inversions, or nuanced idioms effortlessly.
+  examples:
+    - text: "Nichtsdestotrotz bedarf es einer eingehenden Analyse der Sachlage."
+      translation: "Nevertheless, a thorough analysis of the situation is required."
+    - text: "Mit dieser Bemerkung hat er den Nagel auf den Kopf getroffen."
+      translation: "With that remark, he hit the nail on the head."
+    - text: "Sei es drum, wir müssen den Tatsachen ins Auge sehen."
+      translation: "Be that as it may, we have to face the facts."
