@@ -1,0 +1,55 @@
+.result-card {
+  align-self: stretch;
+  margin-top: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  line-height: 1.45;
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.result-rating {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.result-concept,
+.result-label {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.result-label {
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.result-summary {
+  margin: 10px 0 0;
+}
+
+.result-card ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.result-mastery {
+  margin-top: 12px;
+}
+
+.result-mastery .up {
+  color: #2e9e5b;
+}
+
+.result-mastery .down {
+  color: #d33;
+}
