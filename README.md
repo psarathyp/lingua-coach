@@ -51,6 +51,16 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-28 · Add curriculum as data: language, concept and example tables loaded f… ([#11](https://github.com/psarathyp/lingua-coach/pull/11))
+Merged by @psarathyp
+
+* Adds language, concept and exampleitem tables (Alembic migration included). 
+* The curriculum lives in backend/curriculum/.yaml, is validated with Pydantic, and is loaded idempotently at startup by matching language code and concept slug, so concept IDs stay the same across reloads. 
+* New endpoints: GET /api/languages, GET /api/languages/{code}/concepts?level=, GET /api/concepts/{id}. Starts with 11 French concepts from A1 to B1.
+
+Commits:
+- Add curriculum as data: language, concept and example tables loaded f…
+
 ### 2026-12-26 · Add Alembic migrations and review schedule columns on cards ([#10](https://github.com/psarathyp/lingua-coach/pull/10))
 Merged by @psarathyp
 
