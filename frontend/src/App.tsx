@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import Chat from './Chat'
-import Flashcard from './Flashcard'
+import Chat from './components/Chat'
+import Flashcard from './components/Flashcard'
+import Placement from './components/Placement'
 import { sameWord } from './types'
 import type { Card, Message } from './types'
 import './App.css'
 
-type View = 'flashcards' | 'chat'
+type View = 'flashcards' | 'chat' | 'placement'
 
 const LANGUAGES = {
   French: 'French',
@@ -68,9 +69,15 @@ function App() {
         >
           Conversation
         </button>
+        <button
+          className={view === 'placement' ? 'active' : ''}
+          onClick={() => setView('placement')}
+        >
+          Placement
+        </button>
       </nav>
 
-      {view === 'flashcards' ? (
+      {view === 'flashcards' && (
         <Flashcard
           cards={cards}
           loading={cardsLoading}
@@ -78,7 +85,9 @@ function App() {
           index={cardIndex}
           setIndex={setCardIndex}
         />
-      ) : (
+      )}
+
+      {view === 'chat' && (
         <Chat
           language={language}
           onLanguageChange={(value) => {
@@ -91,6 +100,8 @@ function App() {
           onCardSaved={addCard}
         />
       )}
+
+      {view === 'placement' && <Placement />}
     </main>
   )
 }

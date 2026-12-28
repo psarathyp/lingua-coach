@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from sqlmodel import Session
 
 from app.database import engine
-from app.routers import cards, chat, curriculum, learner
+from app.routers import cards, chat, curriculum, learner, placement
 from app.services.curriculum_loader import load_curriculum
 from app.services.seed import add_starter_cards, ensure_default_learner
 
@@ -37,3 +37,4 @@ app.include_router(cards.router)
 app.include_router(chat.router)
 app.include_router(curriculum.router)
 app.include_router(learner.router)
+app.include_router(placement.router)

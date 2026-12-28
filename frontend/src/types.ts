@@ -28,3 +28,27 @@ export type Card = {
 export function sameWord(a: string, b: string) {
   return a.trim().toLowerCase() === b.trim().toLowerCase()
 }
+
+// ---------- Placement test ----------
+
+export type PlacementQuestion = {
+  id: number
+  number: number
+  level: string
+  prompt: string
+  options: string[]
+}
+
+export type AnswerFeedback = {
+  correct: boolean
+  correct_index: number
+  explanation: string
+}
+
+export type PlacementState = {
+  test_id: number
+  status: 'in_progress' | 'done'
+  question: PlacementQuestion | null
+  last_answer: AnswerFeedback | null
+  result_level: string | null
+}

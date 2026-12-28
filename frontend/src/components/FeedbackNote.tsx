@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Feedback } from './types'
+import type { Feedback } from '../types'
 import './FeedbackNote.css'
 
 type FeedbackNoteProps = {

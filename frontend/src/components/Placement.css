@@ -1,0 +1,96 @@
+.placement {
+  width: 560px;
+  max-width: 100%;
+  margin: 24px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.placement h2 {
+  margin: 0;
+}
+
+.placement-progress,
+.placement-muted {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.placement-prompt {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text-h);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.option {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.chosen {
+  border-color: var(--accent);
+}
+
+.option.right {
+  border-color: #2e9e5b;
+  background: rgba(46, 158, 91, 0.12);
+}
+
+.option.wrong {
+  border-color: #d33;
+  background: rgba(221, 51, 51, 0.1);
+}
+
+.verdict {
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+.verdict.right {
+  background: rgba(46, 158, 91, 0.12);
+}
+
+.verdict.wrong {
+  background: rgba(221, 51, 51, 0.1);
+}
+
+.placement .primary {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.placement .primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.placement-error {
+  margin: 0;
+  color: #d33;
+}
