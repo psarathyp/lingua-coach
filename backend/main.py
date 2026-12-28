@@ -10,7 +10,22 @@ from pydantic import BaseModel
 
 from sqlmodel import Session, create_engine, func, select
 from curriculum import load_curriculum
-from models import Card, CardCreate, Concept, ConceptDetail, ConceptRead, Language
+from mastery import record_attempt
+from models import (
+    AttemptCreate,
+    AttemptResult,
+    Card,
+    CardCreate,
+    Concept,
+    ConceptDetail,
+    ConceptMastery,
+    ConceptRead,
+    Language,
+    Learner,
+    LearnerLevel,
+    LearnerProfile,
+    MasteryRead,
+)
 
 load_dotenv()  # reads backend/.env into environment variables
 
@@ -38,6 +53,20 @@ def add_starter_cards(session: Session) -> None:
             session.add(Card.model_validate(starter))
         session.commit()
 
+SKILLS = ["reading", "listening", "writing", "speaking"]
+
+
+def ensure_default_learner(session: Session) -> None:
+    """Until there are accounts, the app has one learner, learning French, at A1."""
+    if session.exec(select(Learner)).first() is not None:
+        return
+    french = session.exec(select(Language).where(Language.code == "fr")).one()
+    learner = Learner(name=os.getenv("LEARNER_NAME", "Learner"), language_id=french.id)
+    session.add(learner)
+    session.flush()
+    for skill in SKILLS:
+        session.add(LearnerLevel(learner_id=learner.id, skill=skill, level="A1"))
+    session.commit()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -45,6 +74,7 @@ async def lifespan(app: FastAPI):
     with Session(engine) as session:
         add_starter_cards(session)
         load_curriculum(session)
+        ensure_default_learner(session)
     yield
 
 
@@ -54,6 +84,18 @@ def get_session() -> Iterator[Session]:
 
 
 SessionDep = Annotated[Session, Depends(get_session)]
+
+
+def get_current_learner(session: SessionDep) -> Learner:
+    # For now there's only one learner. When accounts arrive, this is the one
+    # function that changes: it will read the logged-in user from the request.
+    learner = session.exec(select(Learner).order_by(Learner.id)).first()
+    if learner is None:
+        raise HTTPException(status_code=500, detail="No learner found.")
+    return learner
+
+
+LearnerDep = Annotated[Learner, Depends(get_current_learner)]
 
 
 app = FastAPI(title="Lingua Coach API", lifespan=lifespan)
@@ -213,3 +255,50 @@ def get_concept(concept_id: int, session: SessionDep) -> ConceptDetail:
     if concept is None:
         raise HTTPException(status_code=404, detail="Concept not found.")
     return ConceptDetail.model_validate(concept, from_attributes=True)
+
+
+
+# ---------- Learner profile ----------
+
+
+@app.get("/api/learner")
+def get_learner(learner: LearnerDep, session: SessionDep) -> LearnerProfile:
+    language = session.get(Language, learner.language_id)
+    levels = session.exec(select(LearnerLevel).where(LearnerLevel.learner_id == learner.id))
+    rows = session.exec(
+        select(ConceptMastery, Concept)
+        .join(Concept, Concept.id == ConceptMastery.concept_id)
+        .where(ConceptMastery.learner_id == learner.id)
+        .order_by(Concept.level, Concept.position)
+    )
+    return LearnerProfile(
+        id=learner.id,
+        name=learner.name,
+        language=language.name,
+        levels={row.skill: row.level for row in levels},
+        mastery=[
+            MasteryRead(
+                concept_id=concept.id,
+                slug=concept.slug,
+                name=concept.name,
+                level=concept.level,
+                mastery=round(m.mastery, 3),
+                attempt_count=m.attempt_count,
+            )
+            for m, concept in rows
+        ],
+    )
+
+
+@app.post("/api/attempts", status_code=201)
+def create_attempt(data: AttemptCreate, learner: LearnerDep, session: SessionDep) -> AttemptResult:
+    if session.get(Concept, data.concept_id) is None:
+        raise HTTPException(status_code=404, detail="Concept not found.")
+
+    attempt, previous, row = record_attempt(session, learner.id, data)
+    return AttemptResult(
+        attempt_id=attempt.id,
+        concept_id=data.concept_id,
+        previous_mastery=round(previous, 3),
+        mastery=round(row.mastery, 3),
+    )

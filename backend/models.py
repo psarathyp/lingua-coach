@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
+from typing import Literal
 
-from sqlalchemy import DateTime, func, UniqueConstraint
+from sqlalchemy import JSON, DateTime, UniqueConstraint, func
 from sqlmodel import Field, Relationship, SQLModel
 
 
@@ -91,3 +92,102 @@ class ConceptRead(SQLModel):
 
 class ConceptDetail(ConceptRead):
     examples: list[ExampleRead]
+
+
+
+# ---------- Learner profile ----------
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+class Learner(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    name: str
+    language_id: int = Field(foreign_key="language.id")  # the language being learned
+    created_at: datetime = Field(
+        default_factory=utc_now,
+        sa_type=DateTime(timezone=True),
+        sa_column_kwargs={"server_default": func.now()},
+    )
+
+
+class LearnerLevel(SQLModel, table=True):
+    """The learner's CEFR level for one skill."""
+
+    __table_args__ = (UniqueConstraint("learner_id", "skill"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    learner_id: int = Field(foreign_key="learner.id", index=True)
+    skill: str  # reading, listening, writing or speaking
+    level: str  # A1 to C2
+    updated_at: datetime = Field(default_factory=utc_now, sa_type=DateTime(timezone=True))
+
+
+class Attempt(SQLModel, table=True):
+    """One exercise the learner did, and how it went."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    learner_id: int = Field(foreign_key="learner.id", index=True)
+    concept_id: int = Field(foreign_key="concept.id", index=True)
+    exercise_type: str  # chat, reading, listening, writing, placement, flashcard
+    skill: str  # reading, listening, writing or speaking
+    score: float  # 0.0 to 1.0
+    errors: list[str] = Field(default_factory=list, sa_type=JSON)
+    time_taken_seconds: int | None = None
+    created_at: datetime = Field(
+        default_factory=utc_now,
+        index=True,
+        sa_type=DateTime(timezone=True),
+        sa_column_kwargs={"server_default": func.now()},
+    )
+
+
+class ConceptMastery(SQLModel, table=True):
+    """How well the learner knows one concept, from 0.0 to 1.0."""
+
+    __table_args__ = (UniqueConstraint("learner_id", "concept_id"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    learner_id: int = Field(foreign_key="learner.id", index=True)
+    concept_id: int = Field(foreign_key="concept.id", index=True)
+    mastery: float = 0.0
+    attempt_count: int = 0
+    updated_at: datetime = Field(default_factory=utc_now, sa_type=DateTime(timezone=True))
+
+
+# Shapes for the learner API (not tables).
+
+
+class AttemptCreate(SQLModel):
+    concept_id: int
+    exercise_type: Literal["chat", "reading", "listening", "writing", "placement", "flashcard"]
+    skill: Literal["reading", "listening", "writing", "speaking"]
+    score: float = Field(ge=0.0, le=1.0)
+    errors: list[str] = []
+    time_taken_seconds: int | None = Field(default=None, ge=0)
+
+
+class AttemptResult(SQLModel):
+    attempt_id: int
+    concept_id: int
+    previous_mastery: float
+    mastery: float
+
+
+class MasteryRead(SQLModel):
+    concept_id: int
+    slug: str
+    name: str
+    level: str
+    mastery: float
+    attempt_count: int
+
+
+class LearnerProfile(SQLModel):
+    id: int
+    name: str
+    language: str
+    levels: dict[str, str]  # skill -> CEFR level
+    mastery: list[MasteryRead]
