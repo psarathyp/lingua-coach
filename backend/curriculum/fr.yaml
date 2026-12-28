@@ -1,0 +1,240 @@
+# French curriculum. Each concept has a level, a kind and a few examples.
+# Keep each slug the same once it's in use: learner progress is linked to it.
+code: fr
+name: French
+
+concepts:
+  # ---------- A1 ----------
+  - slug: greetings-introductions
+    level: A1
+    kind: function
+    name: Greetings and introductions
+    description: Saying hello and goodbye, giving your name and asking someone theirs.
+    examples:
+      - text: "Bonjour, je m'appelle Sarah. Et vous ?"
+        translation: "Hello, my name is Sarah. And you?"
+      - text: "Salut ! Ça va ?"
+        translation: "Hi! How are you?"
+      - text: "Au revoir, à demain !"
+        translation: "Goodbye, see you tomorrow!"
+
+  - slug: etre-avoir-present
+    level: A1
+    kind: grammar
+    name: Être and avoir in the present
+    description: The two most common verbs, used to describe people and things and to say what you have or how old you are.
+    examples:
+      - text: "Je suis étudiant et j'ai vingt ans."
+        translation: "I am a student and I am twenty."
+      - text: "Nous avons un chat. Il est très gentil."
+        translation: "We have a cat. He is very nice."
+
+  - slug: articles-gender
+    level: A1
+    kind: grammar
+    name: Articles and gender
+    description: Choosing le, la, les, un, une and des depending on whether a noun is masculine, feminine or plural.
+    examples:
+      - text: "Le livre est sur la table."
+        translation: "The book is on the table."
+      - text: "J'ai une sœur et des frères."
+        translation: "I have a sister and some brothers."
+
+  - slug: food-drink-basics
+    level: A1
+    kind: vocabulary
+    name: Food and drink basics
+    description: Everyday words for food and drink, and saying what you like.
+    examples:
+      - text: "J'aime le fromage, mais je n'aime pas le poisson."
+        translation: "I like cheese, but I don't like fish."
+      - text: "Un café et un croissant, s'il vous plaît."
+        translation: "A coffee and a croissant, please."
+
+  # ---------- A2 ----------
+  - slug: passe-compose-avoir
+    level: A2
+    kind: grammar
+    name: Passé composé with avoir
+    description: Talking about completed past actions with avoir plus a past participle, for most verbs.
+    examples:
+      - text: "Hier, j'ai mangé au restaurant."
+        translation: "Yesterday, I ate at a restaurant."
+      - text: "Tu as fini tes devoirs ?"
+        translation: "Have you finished your homework?"
+
+  - slug: passe-compose-etre
+    level: A2
+    kind: grammar
+    name: Passé composé with être
+    description: Verbs of movement and change of state (aller, venir, partir, arriver…) form the past with être, and the participle agrees with the subject.
+    examples:
+      - text: "Je suis allé au marché ce matin."
+        translation: "I went to the market this morning."
+      - text: "Elle est arrivée à huit heures."
+        translation: "She arrived at eight o'clock."
+
+  - slug: daily-routine
+    level: A2
+    kind: vocabulary
+    name: Daily routine
+    description: Describing a normal day with reflexive verbs such as se lever, se coucher and s'habiller.
+    examples:
+      - text: "Je me lève à sept heures et je me couche à onze heures."
+        translation: "I get up at seven and go to bed at eleven."
+
+  - slug: shopping-prices
+    level: A2
+    kind: function
+    name: Shopping and asking prices
+    description: Asking for items, quantities and prices in a shop or market.
+    examples:
+      - text: "Combien coûtent ces pommes ?"
+        translation: "How much are these apples?"
+      - text: "Je voudrais un kilo de tomates, s'il vous plaît."
+        translation: "I'd like a kilo of tomatoes, please."
+
+  # ---------- B1 ----------
+  - slug: polite-requests-conditional
+    level: B1
+    kind: function
+    name: Ordering food with polite requests
+    description: Using the conditional (je voudrais, pourriez-vous, j'aimerais) to order and ask for things politely in a restaurant or café.
+    examples:
+      - text: "Pourriez-vous m'apporter la carte, s'il vous plaît ?"
+        translation: "Could you bring me the menu, please?"
+      - text: "J'aimerais réserver une table pour deux personnes."
+        translation: "I would like to book a table for two."
+
+  - slug: imparfait-vs-passe-compose
+    level: B1
+    kind: grammar
+    name: Imparfait versus passé composé
+    description: Using the imparfait for background and habits, and the passé composé for single completed events, in the same story.
+    examples:
+      - text: "Il pleuvait quand je suis sorti."
+        translation: "It was raining when I went out."
+      - text: "Quand j'étais petit, je jouais au foot tous les jours."
+        translation: "When I was little, I played football every day."
+
+  - slug: giving-opinions
+    level: B1
+    kind: function
+    name: Giving and justifying opinions
+    description: Saying what you think with à mon avis, je pense que and je trouve que, and giving reasons.
+    examples:
+      - text: "À mon avis, le télétravail est plus pratique parce qu'on gagne du temps."
+        translation: "In my opinion, working from home is more practical because you save time."
+
+  # ---------- B2 ----------
+  - slug: subjonctif-present
+    level: B2
+    kind: grammar
+    name: Present subjunctive after expressions of necessity, wish and emotion
+    description: Using the subjunctive after il faut que, vouloir que, avoir peur que, être content que and similar expressions, especially with irregular forms like soit, ait, fasse, aille and puisse.
+    examples:
+      - text: "Il faut que tu fasses tes valises avant ce soir."
+        translation: "You need to pack your bags before this evening."
+      - text: "Je suis content que vous soyez venus."
+        translation: "I'm glad you came."
+
+  - slug: relative-pronouns-complex
+    level: B2
+    kind: grammar
+    name: Complex relative pronouns
+    description: Joining ideas with dont, où, lequel, auquel and duquel to avoid repetition and write longer, more natural sentences.
+    examples:
+      - text: "C'est le livre dont je t'ai parlé."
+        translation: "That's the book I told you about."
+      - text: "La raison pour laquelle je suis parti est simple."
+        translation: "The reason why I left is simple."
+
+  - slug: hypotheses-si-clauses
+    level: B2
+    kind: grammar
+    name: Hypotheses with si clauses
+    description: Talking about possible and imaginary situations with si plus the imparfait and the conditional, and regrets with si plus the plus-que-parfait and the past conditional.
+    examples:
+      - text: "Si j'avais plus de temps, j'apprendrais le piano."
+        translation: "If I had more time, I would learn the piano."
+      - text: "Si tu m'avais appelé, je serais venu te chercher."
+        translation: "If you had called me, I would have come to pick you up."
+
+  - slug: arguing-for-against
+    level: B2
+    kind: function
+    name: Arguing for and against
+    description: Weighing up both sides of an issue with connectors such as d'une part… d'autre part, en revanche, néanmoins, bien que and par conséquent.
+    examples:
+      - text: "D'une part, la voiture est pratique ; d'autre part, elle pollue énormément."
+        translation: "On the one hand, the car is practical; on the other hand, it pollutes a lot."
+      - text: "Bien que ce projet soit coûteux, il présente de nombreux avantages."
+        translation: "Although this project is expensive, it has many advantages."
+
+  # ---------- C1 ----------
+  - slug: passive-and-impersonal
+    level: C1
+    kind: grammar
+    name: Passive voice and impersonal constructions
+    description: Shifting the focus of a sentence with the passive, se faire plus infinitive and impersonal structures like il est nécessaire de and il s'agit de, as in formal and journalistic writing.
+    examples:
+      - text: "La décision a été prise à l'unanimité."
+        translation: "The decision was taken unanimously."
+      - text: "Il s'agit d'un problème plus complexe qu'il n'y paraît."
+        translation: "It is a more complex problem than it seems."
+
+  - slug: nuance-and-hedging
+    level: C1
+    kind: function
+    name: Nuance and hedging
+    description: Softening or qualifying claims with expressions such as il semblerait que, dans une certaine mesure, à première vue and sans pour autant, to sound precise rather than absolute.
+    examples:
+      - text: "Il semblerait que les résultats soient plus encourageants que prévu."
+        translation: "It would seem that the results are more encouraging than expected."
+      - text: "Dans une certaine mesure, je partage votre point de vue, sans pour autant être d'accord sur tout."
+        translation: "To some extent I share your view, without agreeing on everything."
+
+  - slug: formal-register-connectors
+    level: C1
+    kind: vocabulary
+    name: Formal connectors and register
+    description: Linking ideas in formal speech and writing with words like en outre, de surcroît, en l'occurrence, or and dès lors, and recognising when they are too formal for conversation.
+    examples:
+      - text: "Ce modèle est moins cher ; de surcroît, il consomme moins d'énergie."
+        translation: "This model is cheaper; what's more, it uses less energy."
+      - text: "Dès lors que le contrat est signé, il ne peut plus être modifié."
+        translation: "Once the contract is signed, it can no longer be changed."
+
+  # ---------- C2 ----------
+  - slug: literary-tenses
+    level: C2
+    kind: grammar
+    name: Literary tenses
+    description: Recognising and using the passé simple and the imperfect subjunctive found in literature and formal historical writing.
+    examples:
+      - text: "Il ouvrit la porte et sortit sans un mot."
+        translation: "He opened the door and went out without a word."
+      - text: "Il fallait qu'elle partît avant l'aube."
+        translation: "She had to leave before dawn."
+
+  - slug: idioms-and-figurative-language
+    level: C2
+    kind: vocabulary
+    name: Idioms and figurative language
+    description: Understanding and using idiomatic expressions naturally, such as poser un lapin, avoir le cafard and coûter les yeux de la tête, and knowing which ones suit which situation.
+    examples:
+      - text: "Il m'a posé un lapin hier soir."
+        translation: "He stood me up last night."
+      - text: "Cet appartement coûte les yeux de la tête."
+        translation: "This flat costs an arm and a leg."
+
+  - slug: register-shifting
+    level: C2
+    kind: function
+    name: Shifting register
+    description: Saying the same thing in familiar, standard and formal French, and moving between them to suit the audience, for example from t'inquiète to ne vous inquiétez pas to soyez assuré que.
+    examples:
+      - text: "T'inquiète, je m'en occupe."
+        translation: "Don't worry, I'll handle it. (familiar)"
+      - text: "Soyez assuré que nous traiterons votre demande dans les meilleurs délais."
+        translation: "Rest assured that we will process your request as soon as possible. (formal)"
