@@ -3,7 +3,7 @@ import Chat from './components/Chat'
 import Flashcard from './components/Flashcard'
 import Placement from './components/Placement'
 import { sameWord } from './types'
-import type { Card, Message } from './types'
+import type { Card, Message, PracticeResult } from './types'
 import './App.css'
 
 type View = 'flashcards' | 'chat' | 'placement'
@@ -28,6 +28,8 @@ function App() {
   // Lifted up from Chat, so the conversation survives switching tabs.
   const [language, setLanguage] = useState<Language>(LANGUAGES.French)
   const [messages, setMessages] = useState<Message[]>([])
+  const [conceptId, setConceptId] = useState<number | null>(null)
+  const [practiceResult, setPracticeResult] = useState<PracticeResult | null>(null)
   const [cardIndex, setCardIndex] = useState(0)
 
   // Lifted up from Flashcard, so the tab label and the chat can use them too.
@@ -98,6 +100,10 @@ function App() {
           setMessages={setMessages}
           cards={cards}
           onCardSaved={addCard}
+          conceptId={conceptId}
+          onConceptChange={setConceptId}
+          result={practiceResult}
+          setResult={setPracticeResult}
         />
       )}
 

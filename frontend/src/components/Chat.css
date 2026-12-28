@@ -10,3 +10,36 @@
 .turn.assistant {
   align-items: flex-start;
 }
+
+.chat-header {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chat-header select {
+  max-width: 260px;
+}
+
+.practice-banner {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font-size: 14px;
+}
+
+.chat .finish {
+  align-self: flex-end;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.chat .finish:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

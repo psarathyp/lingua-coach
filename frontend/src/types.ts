@@ -52,3 +52,33 @@ export type PlacementState = {
   last_answer: AnswerFeedback | null
   result_level: string | null
 }
+
+// ---------- Concept practice ----------
+
+export type PracticeConcept = {
+  id: number
+  slug: string
+  name: string
+  level: string
+  kind: string
+  mastery: number
+  attempt_count: number
+}
+
+export type PracticeOptions = {
+  language: string
+  level: string
+  suggested: PracticeConcept[]
+  concepts: PracticeConcept[]
+}
+
+export type PracticeResult = {
+  rating: number
+  rating_label: string
+  score: number
+  summary: string
+  evidence: string[]
+  mistakes: string[]
+  previous_mastery: number
+  mastery: number
+}
