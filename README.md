@@ -51,6 +51,17 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-28 · Add adaptive placement test and move frontend components into a folder ([#14](https://github.com/psarathyp/lingua-coach/pull/14))
+Merged by @psarathyp
+
+* Adds an adaptive placement test: two questions per CEFR level (a third breaks a tie), stopping at the first level failed. 
+* Questions are written by the LLM from the curriculum with structured output, validated (four distinct options, index 0–3) with one retry. 
+* The correct answer stays on the server until the learner answers. Answers are recorded as attempts and feed concept mastery; the result sets all four skill levels. 
+* New tables placement test and placement question (migration included), 9 new tests using a fake question writer, and a Placement tab in the frontend. Frontend components moved into src/components/.
+
+Commits:
+- Add adaptive placement test and move frontend components into a folder
+
 ### 2026-12-28 · Split backend into app package: routers, models, services ([#13](https://github.com/psarathyp/lingua-coach/pull/13))
 Merged by @psarathyp
 
