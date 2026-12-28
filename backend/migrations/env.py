@@ -8,7 +8,7 @@ from sqlalchemy import pool
 from alembic import context
 from sqlmodel import SQLModel
 
-import models  # noqa: F401  (importing it registers the tables on SQLModel.metadata)
+import app.models  # noqa: F401  (importing it registers the tables on SQLModel.metadata)  # noqa: F401  (importing it registers the tables on SQLModel.metadata)
 
 
 # this is the Alembic Config object, which provides

@@ -1,8 +1,8 @@
 import pytest
 from sqlmodel import Session, SQLModel, create_engine, select
 
-from mastery import update_mastery, record_attempt
-from models import AttemptCreate, Concept, ConceptMastery, Language, Learner
+from app.services.mastery import record_attempt, update_mastery
+from app.models import AttemptCreate, Concept, ConceptMastery, Language, Learner
 
 
 # ---------- The maths: update_mastery ----------
