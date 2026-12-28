@@ -5,3 +5,4 @@ sqlmodel
 psycopg[binary]
 alembic
 pyyaml
+pytest
