@@ -51,6 +51,17 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-28 · Add concept-based practice chats with rubric scoring that feeds mastery ([#15](https://github.com/psarathyp/lingua-coach/pull/15))
+Merged by @psarathyp
+
+* Adds concept practice to the Conversation tab. GET /api/practice/options suggests the three weakest concepts at or below the learner's writing level. 
+* POST /api/practice/chat builds the tutor prompt from the concept, the learner's level and their last five distinct mistakes with it. 
+* POST /api/practice/finish grades the learner's messages with a separate call against a 0–4 rubric, with quoted evidence, and records the result as an attempt so it feeds mastery; at least three learner messages are required. 
+* No schema change. 8 new tests
+
+Commits:
+- Add concept-based practice chats with rubric scoring that feeds mastery
+
 ### 2026-12-28 · Add adaptive placement test and move frontend components into a folder ([#14](https://github.com/psarathyp/lingua-coach/pull/14))
 Merged by @psarathyp
 
