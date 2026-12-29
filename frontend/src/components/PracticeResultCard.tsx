@@ -30,7 +30,9 @@ function PracticeResultCard({ result, conceptName }: PracticeResultCardProps) {
           <div className="result-label">Where you used it</div>
           <ul>
             {result.evidence.map((line, i) => (
-              <li key={i}>“{line}”</li>
+              <li key={i}>
+                <mark>{line}</mark>
+              </li>
             ))}
           </ul>
         </>

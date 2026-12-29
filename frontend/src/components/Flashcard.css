@@ -1,50 +1,73 @@
+/* A "fiche bristol": the ruled index card French students revise with,
+   red header line and blue rules. */
+
 .flashcard {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin-top: 24px;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.progress,
+.hint {
+  color: var(--text-soft);
+  font-size: 15px;
 }
 
 .card-face {
-  width: 320px;
-  height: 200px;
+  width: 400px;
+  max-width: 100%;
+  min-height: 250px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  border: 2px solid #aa3bff;
-  border-radius: 16px;
-  background: white;
-  color: #222;
-  cursor: pointer;
-  font: inherit;
+  padding: 48px 28px 28px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  --card-bg: #fffef8;
+  background-color: var(--card-bg);
+  background-image:
+    /* the red header line */
+    linear-gradient(transparent 34px, var(--red-pen) 34px, var(--red-pen) 36px, transparent 36px),
+    /* a plain band above it, so the blue rules start below the red line */
+    linear-gradient(var(--card-bg) 36px, transparent 36px),
+    /* the blue rules */
+    repeating-linear-gradient(transparent 0 31px, #b9cdf3 31px 32px);
+  box-shadow: 0 10px 24px -14px rgba(23, 47, 134, 0.45);
+  transform: rotate(-1deg);
+  transition: transform 0.15s ease;
+  text-align: center;
+}
+
+.card-face:hover {
+  transform: rotate(0deg);
+}
+
+.card-face.flipped {
+  --card-bg: #fffbe6;
 }
 
 .word {
-  font-size: 32px;
-  font-weight: bold;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .meaning {
-  font-size: 26px;
+  font-size: 22px;
+  color: var(--text);
 }
 
 .example {
   font-size: 16px;
   font-style: italic;
-  color: #666;
-}
-
-.progress,
-.hint {
-  color: #888;
-  font-size: 14px;
-  margin: 0;
+  color: var(--text-soft);
 }
 
 .controls {
   display: flex;
-  gap: 12px;
+  gap: 10px;
 }

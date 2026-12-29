@@ -1,25 +1,95 @@
-main {
-  padding: 24px 16px;
+/* The page: a blue cover band with notebook divider tabs, then a white sheet. */
+
+.masthead {
+  background: var(--ink);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: #fff;
 }
+
+.masthead-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 0;
+}
+
+.wordmark {
+  font-family: 'Playwrite FR Moderne', cursive;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.6;
+}
+
+.tagline {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Divider tabs: each section has its own colour, like a ring binder's
+   dividers. The open one turns white and joins the sheet below it. */
 
 .tabs {
   display: flex;
-  justify-content: center;
-  gap: 8px;
+  gap: 6px;
+  margin-top: 22px;
 }
 
-.tabs button {
-  padding: 8px 18px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-h);
-  font: inherit;
-  cursor: pointer;
+.tab {
+  padding: 10px 18px 12px;
+  border: none;
+  border-radius: 12px 12px 0 0;
+  border-top: 5px solid var(--tab-colour);
+  background: var(--tab-wash);
+  color: var(--ink-deep);
+  font-weight: 600;
 }
 
-.tabs button.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: white;
+.tab:hover:not(.active) {
+  filter: brightness(1.04);
+}
+
+.tab.active {
+  background: var(--paper);
+  color: var(--text);
+}
+
+.tab-cards {
+  --tab-colour: var(--highlighter);
+  --tab-wash: #fff4c2;
+}
+
+.tab-chat {
+  --tab-colour: #7fa0ff;
+  --tab-wash: var(--ink-wash);
+}
+
+.tab-placement {
+  --tab-colour: var(--mint);
+  --tab-wash: var(--mint-wash);
+}
+
+.sheet {
+  max-width: 760px;
+  margin: 0 auto 40px;
+  padding: 26px 24px 30px;
+  background: var(--paper);
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+  box-shadow: 0 18px 40px -24px rgba(23, 47, 134, 0.35);
+}
+
+@media (max-width: 640px) {
+  .wordmark {
+    font-size: 30px;
+  }
+
+  .tab {
+    padding: 8px 12px 10px;
+    font-size: 15px;
+  }
+
+  .sheet {
+    padding: 20px 14px 24px;
+  }
 }

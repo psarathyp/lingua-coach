@@ -1,55 +1,76 @@
+/* The score card: a yellow highlighter strip, and the learner's good sentences
+   highlighted as if with a marker. */
+
 .result-card {
   align-self: stretch;
-  margin-top: 8px;
-  padding: 14px 16px;
-  border: 1px solid var(--accent);
+  margin-top: 6px;
+  border: 1.5px solid var(--line);
   border-radius: 12px;
-  background: var(--accent-bg);
-  color: var(--text-h);
-  line-height: 1.45;
+  background: var(--paper);
+  overflow: hidden;
 }
 
 .result-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--highlighter);
 }
 
 .result-rating {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--accent);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink-deep);
 }
 
-.result-concept,
-.result-label {
-  font-size: 13px;
-  color: var(--text);
+.result-concept {
+  font-size: 14px;
+  color: var(--ink-deep);
 }
 
-.result-label {
-  margin-top: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.result-summary,
+.result-card ul,
+.result-label,
+.result-mastery {
+  margin-left: 16px;
+  margin-right: 16px;
 }
 
 .result-summary {
-  margin: 10px 0 0;
-}
-
-.result-card ul {
-  margin: 4px 0 0;
-  padding-left: 18px;
-}
-
-.result-mastery {
   margin-top: 12px;
 }
 
+.result-label {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.result-card ul {
+  margin-top: 4px;
+  padding-left: 18px;
+}
+
+.result-card li mark {
+  background: linear-gradient(transparent 45%, #ffe98a 45%);
+  color: inherit;
+}
+
+.result-mastery {
+  margin-top: 14px;
+  margin-bottom: 14px;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--line);
+}
+
 .result-mastery .up {
-  color: #2e9e5b;
+  color: var(--mint);
+  font-weight: 600;
 }
 
 .result-mastery .down {
-  color: #d33;
+  color: var(--red-pen);
+  font-weight: 600;
 }

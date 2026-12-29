@@ -99,10 +99,10 @@ function Placement() {
           picking an answer you're unsure of is fine, but the result is only as good as the
           answers.
         </p>
-        <button className="primary" onClick={start} disabled={loading}>
+        <button className="btn-primary" onClick={start} disabled={loading}>
           {loading ? 'Writing your first question…' : 'Start the placement test'}
         </button>
-        {error && <p className="placement-error">{error}</p>}
+        {error && <p className="placement-error error-text">{error}</p>}
       </section>
     )
   }
@@ -110,15 +110,17 @@ function Placement() {
   if (phase === 'done') {
     return (
       <section className="placement">
-        <h2>Your level: {level}</h2>
+        <h2>
+          Your level is <span className="level-badge">{level}</span>
+        </h2>
         <p>
           All four skills (reading, listening, writing and speaking) now start at {level}. Your
           answers also gave the app a first idea of which concepts you already know.
         </p>
-        <button className="primary" onClick={start} disabled={loading}>
+        <button className="btn-primary" onClick={start} disabled={loading}>
           {loading ? 'Starting…' : 'Take it again'}
         </button>
-        {error && <p className="placement-error">{error}</p>}
+        {error && <p className="placement-error error-text">{error}</p>}
       </section>
     )
   }
@@ -127,7 +129,7 @@ function Placement() {
   return (
     <section className="placement">
       <p className="placement-progress">
-        Question {question?.number} · level {question?.level}
+        Question {question?.number}, level {question?.level}
       </p>
 
       <p className="placement-prompt">{question?.prompt}</p>
@@ -140,6 +142,7 @@ function Placement() {
             onClick={() => choose(index)}
             disabled={phase === 'answered' || loading}
           >
+            <span className="option-letter">{'ABCD'[index]}</span>
             {option}
           </button>
         ))}
@@ -154,12 +157,12 @@ function Placement() {
       )}
 
       {phase === 'answered' && (
-        <button className="primary" onClick={goOn}>
-          {next?.status === 'done' ? 'See my level' : 'Next question →'}
+        <button className="btn-primary" onClick={goOn}>
+          {next?.status === 'done' ? 'See my level' : 'Next question'}
         </button>
       )}
 
-      {error && <p className="placement-error">{error}</p>}
+      {error && <p className="placement-error error-text">{error}</p>}
     </section>
   )
 }

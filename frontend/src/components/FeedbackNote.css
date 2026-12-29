@@ -1,29 +1,37 @@
+/* Corrections look like the teacher's red pen in the margin. */
+
 .feedback {
-  max-width: 75%;
-  margin-top: 4px;
-  font-size: 14px;
+  max-width: 78%;
+  margin-top: 5px;
+  font-size: 15px;
   line-height: 1.4;
 }
 
 .feedback.muted {
-  color: var(--text);
-  opacity: 0.7;
+  padding: 1px 6px;
+  background: var(--paper);
+  color: var(--text-soft);
 }
 
 .feedback.ok {
-  color: #2e9e5b;
+  padding: 1px 6px;
+  background: var(--paper);
+  color: var(--mint);
+  font-weight: 600;
 }
 
 .feedback.fix {
-  padding: 8px 12px;
-  border-left: 3px solid #e0a100;
-  background: rgba(224, 161, 0, 0.1);
-  border-radius: 6px;
-  color: var(--text-h);
+  padding: 9px 13px;
+  border: 1.5px solid #f3b6bd;
+  border-left: 4px solid var(--red-pen);
+  border-radius: 8px;
+  background: var(--red-wash);
+  color: var(--text);
   text-align: left;
 }
 
 .feedback .corrected {
+  color: var(--red-pen);
   font-weight: 600;
 }
 
@@ -36,28 +44,37 @@
   margin-top: 4px;
 }
 
+.feedback s {
+  color: var(--text-soft);
+}
+
 .feedback .explanation {
-  color: var(--text);
+  color: var(--text-soft);
 }
 
 .feedback .save {
   margin-left: 6px;
-  padding: 1px 8px;
-  border: 1px solid #e0a100;
+  padding: 1px 10px;
+  border: 1.5px solid var(--red-pen);
   border-radius: 999px;
-  background: transparent;
-  color: var(--text-h);
-  font-size: 12px;
-  cursor: pointer;
+  background: var(--paper);
+  color: var(--red-pen);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.feedback .save:hover:not(:disabled) {
+  background: var(--red-pen);
+  color: #fff;
 }
 
 .feedback .save:disabled {
   opacity: 0.6;
-  cursor: default;
 }
 
 .feedback .save-done {
   margin-left: 6px;
-  font-size: 12px;
-  color: #2e9e5b;
+  color: var(--mint);
+  font-size: 13px;
+  font-weight: 600;
 }

@@ -55,60 +55,67 @@ function App() {
   }
 
   return (
-    <main>
-      <h1>Lingua Coach</h1>
+    <div className="page">
+      <header className="masthead">
+        <div className="masthead-inner">
+          <h1 className="wordmark">Lingua Coach</h1>
+          <p className="tagline">Ton cahier de français</p>
 
-      <nav className="tabs">
-        <button
-          className={view === 'flashcards' ? 'active' : ''}
-          onClick={() => setView('flashcards')}
-        >
-          Flashcards ({cards.length})
-        </button>
-        <button
-          className={view === 'chat' ? 'active' : ''}
-          onClick={() => setView('chat')}
-        >
-          Conversation
-        </button>
-        <button
-          className={view === 'placement' ? 'active' : ''}
-          onClick={() => setView('placement')}
-        >
-          Placement
-        </button>
-      </nav>
+          <nav className="tabs">
+            <button
+              className={`tab tab-cards ${view === 'flashcards' ? 'active' : ''}`}
+              onClick={() => setView('flashcards')}
+            >
+              Flashcards ({cards.length})
+            </button>
+            <button
+              className={`tab tab-chat ${view === 'chat' ? 'active' : ''}`}
+              onClick={() => setView('chat')}
+            >
+              Conversation
+            </button>
+            <button
+              className={`tab tab-placement ${view === 'placement' ? 'active' : ''}`}
+              onClick={() => setView('placement')}
+            >
+              Placement
+            </button>
+          </nav>
+        </div>
+      </header>
 
-      {view === 'flashcards' && (
-        <Flashcard
-          cards={cards}
-          loading={cardsLoading}
-          error={cardsError}
-          index={cardIndex}
-          setIndex={setCardIndex}
-        />
-      )}
+      <main className="sheet">
+        {view === 'flashcards' && (
+          <Flashcard
+            cards={cards}
+            loading={cardsLoading}
+            error={cardsError}
+            index={cardIndex}
+            setIndex={setCardIndex}
+          />
+        )}
 
-      {view === 'chat' && (
-        <Chat
-          language={language}
-          onLanguageChange={(value) => {
-            if (isLanguage(value)) setLanguage(value)
-          }}
-          languages={Object.values(LANGUAGES)}
-          messages={messages}
-          setMessages={setMessages}
-          cards={cards}
-          onCardSaved={addCard}
-          conceptId={conceptId}
-          onConceptChange={setConceptId}
-          result={practiceResult}
-          setResult={setPracticeResult}
-        />
-      )}
+        {view === 'chat' && (
+          <Chat
+            language={language}
+            onLanguageChange={(value) => {
+              if (isLanguage(value)) setLanguage(value)
+            }}
+            languages={Object.values(LANGUAGES)}
+            messages={messages}
+            setMessages={setMessages}
+            cards={cards}
+            onCardSaved={addCard}
+            conceptId={conceptId}
+            onConceptChange={setConceptId}
+            result={practiceResult}
+            setResult={setPracticeResult}
+          />
+        )}
 
-      {view === 'placement' && <Placement />}
-    </main>
+        {view === 'placement' && <Placement />}
+  </main>
+    </div>
   )
 }
 

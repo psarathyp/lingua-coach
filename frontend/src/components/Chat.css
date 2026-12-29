@@ -1,3 +1,72 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.chat-header label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-soft);
+}
+
+.chat-header select {
+  max-width: 300px;
+  color: var(--text);
+}
+
+.chat-header .btn-quiet {
+  margin-left: auto;
+}
+
+.practice-banner {
+  padding: 10px 14px;
+  border-left: 5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ink-wash);
+}
+
+/* The page itself: Seyès ruling (big squares with three fine lines between
+   the main ones) and the red margin line of a French school notebook. */
+.chat-messages {
+  height: 440px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 18px 62px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 43px, var(--red-pen) 43px, var(--red-pen) 45px, transparent 45px),
+    linear-gradient(var(--seyes) 1px, transparent 1px),
+    linear-gradient(90deg, var(--seyes-light) 1px, transparent 1px),
+    linear-gradient(var(--seyes-light) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px, 8px 8px;
+  background-attachment: local;
+}
+
+/* Nothing inside the scrolling page should be squashed to fit its height. */
+.chat-messages > * {
+  flex-shrink: 0;
+}
+
+.chat-empty {
+  margin: auto;
+  padding: 6px 12px;
+  background: var(--paper);
+  color: var(--text-soft);
+}
+
 .turn {
   display: flex;
   flex-direction: column;
@@ -11,35 +80,78 @@
   align-items: flex-start;
 }
 
-.chat-header {
-  gap: 10px;
-  flex-wrap: wrap;
+.bubble {
+  max-width: 78%;
+  padding: 9px 15px;
+  border-radius: 16px;
+  line-height: 1.45;
+  white-space: pre-wrap;
 }
 
-.chat-header select {
-  max-width: 260px;
+/* The learner writes in blue ink... */
+.bubble.user {
+  background: var(--ink);
+  color: #fff;
+  border-bottom-right-radius: 4px;
 }
 
-.practice-banner {
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: var(--accent-bg);
-  color: var(--text-h);
-  font-size: 14px;
+/* ...the tutor's replies sit on the page like printed text. */
+.bubble.assistant {
+  background: var(--paper);
+  border: 1.5px solid var(--seyes);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+
+.bubble.typing {
+  color: var(--text-soft);
+  letter-spacing: 0.2em;
+}
+
+.chat-error {
+  padding: 4px 8px;
+  background: var(--paper);
 }
 
 .chat .finish {
   align-self: flex-end;
-  padding: 6px 14px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-h);
-  font: inherit;
-  cursor: pointer;
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
 }
 
-.chat .finish:disabled {
-  opacity: 0.5;
-  cursor: default;
+.chat-input {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  font-size: 17px;
+}
+
+.chat-input input:focus {
+  border-color: var(--ink);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ink-wash);
+}
+
+.chat-input input:disabled {
+  background: var(--desk);
+}
+
+@media (max-width: 640px) {
+  .chat-messages {
+    height: 380px;
+    padding-left: 54px;
+  }
+
+  .chat-header .btn-quiet {
+    margin-left: 0;
+  }
 }
