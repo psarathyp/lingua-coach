@@ -23,15 +23,34 @@
   color: var(--text);
 }
 
-.chat-header .btn-quiet {
+.chat-header .start-again {
   margin-left: auto;
 }
 
-.practice-banner {
-  padding: 10px 14px;
+/* The scenario card above the chat: blue for formal, yellow for a friend. */
+.scenario-brief {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
   border-left: 5px solid var(--ink);
   border-radius: 6px;
   background: var(--ink-wash);
+}
+
+.scenario-brief.mode-friend {
+  border-left-color: #e0b300;
+  background: #fff6cf;
+}
+
+.scenario-brief h2 {
+  font-size: 19px;
+  color: var(--ink-deep);
+}
+
+.scenario-hint {
+  color: var(--text-soft);
+  font-size: 15px;
 }
 
 /* The page itself: Seyès ruling (big squares with three fine lines between
@@ -151,7 +170,7 @@
     padding-left: 54px;
   }
 
-  .chat-header .btn-quiet {
+  .chat-header .start-again {
     margin-left: 0;
   }
 }

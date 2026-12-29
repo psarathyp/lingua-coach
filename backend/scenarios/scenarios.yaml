@@ -1,0 +1,186 @@
+# Conversation scenarios. They are written in English and work for any language:
+# the AI plays its role in the language the learner is studying.
+#
+# mode: formal = someone you don't know, so you're polite (vous in French)
+#       friend = someone close, so you're casual (tu in French)
+# persuasion: true = the friend starts unconvinced and you have to win them over
+# Keep each slug the same once it's in use: past results are linked to it.
+
+scenarios:
+  # ---------- Someone you don't know ----------
+  - slug: job-interview-design-studio
+    title: Job interview at a design studio
+    category: work
+    mode: formal
+    level: B1
+    setting: A small design studio in Lyon is hiring a project coordinator. You're in the interview room.
+    ai_role: Madame Laurent, the studio's director. Friendly but thorough; she asks about experience, a difficult situation you handled, and why you want the job.
+    learner_role: The candidate.
+    goal: Introduce yourself, answer her questions with examples, and ask her one question about the job.
+
+  - slug: new-client-meeting
+    title: First meeting with a new client
+    category: work
+    mode: formal
+    level: B1
+    setting: A video call with a client who might hire your team to rebuild their website.
+    ai_role: Monsieur Dubois, owner of a chain of bakeries. Busy, a little sceptical, worried about cost and deadlines.
+    learner_role: The project lead presenting your team.
+    goal: Find out what he needs, reassure him about cost and timing, and agree on a next step.
+
+  - slug: noisy-neighbour
+    title: Asking a neighbour to keep the noise down
+    category: social
+    mode: formal
+    level: A2
+    setting: It's 11 pm. Loud music has been coming from the flat upstairs for two hours, and you've never met the person who lives there. You knock on the door.
+    ai_role: The upstairs neighbour, who is having a small birthday party and is surprised but not unkind.
+    learner_role: The neighbour from downstairs who has to get up early.
+    goal: Explain the problem politely and agree on a solution without starting an argument.
+
+  - slug: questions-after-climate-talk
+    title: Questions after a talk on climate science
+    category: science
+    mode: formal
+    level: B2
+    setting: A public lecture at a science museum has just ended. You go up to the speaker to ask questions.
+    ai_role: Dr Morel, a glaciologist who studies melting glaciers in the Alps. Passionate, explains clearly, happy to answer.
+    learner_role: A curious member of the audience.
+    goal: Ask at least two questions about her research and react to her answers.
+
+  - slug: museum-guide-painting
+    title: A guided visit in front of a painting
+    category: art
+    mode: formal
+    level: B1
+    setting: A guided tour at an art museum, stopped in front of an Impressionist painting of a busy Paris street in the rain.
+    ai_role: The museum guide. Knowledgeable and enthusiastic, likes to ask visitors what they see.
+    learner_role: A visitor on the tour.
+    goal: Describe what you see, give your opinion of the painting, and ask the guide something about it.
+
+  - slug: pharmacy-advice
+    title: Asking for advice at the pharmacy
+    category: travel
+    mode: formal
+    level: A2
+    setting: You're travelling and wake up with a sore throat and a slight fever. You go into a pharmacy.
+    ai_role: The pharmacist. Calm and helpful; asks about symptoms, allergies and how long you've been ill.
+    learner_role: A traveller who isn't feeling well.
+    goal: Describe your symptoms, answer the questions, and understand how to take what you're given.
+
+  - slug: cancelled-train
+    title: Your train has been cancelled
+    category: travel
+    mode: formal
+    level: B1
+    setting: The ticket office at a train station. Your train to Bordeaux has just been cancelled and you have an important meeting tomorrow morning.
+    ai_role: The ticket office agent. Polite, tired, follows the rules, but can help if asked well.
+    learner_role: The frustrated passenger.
+    goal: Get onto another train or get a refund, staying polite even though you're annoyed.
+
+  - slug: dinner-with-partners-parents
+    title: Dinner with your partner's parents
+    category: social
+    mode: formal
+    level: B1
+    setting: The first dinner at your partner's parents' house. Everyone is a little nervous.
+    ai_role: Your partner's father, Jean-Pierre. Traditional, proud of his cooking, curious about your job and your family.
+    learner_role: The guest meeting them for the first time.
+    goal: Make a good impression, compliment the meal, and talk about yourself.
+
+  # ---------- A friend ----------
+  - slug: catching-up-after-holidays
+    title: Catching up after the holidays
+    category: social
+    mode: friend
+    level: A2
+    setting: You meet a good friend at a café for the first time since the summer holidays.
+    ai_role: Léa, your friend. Chatty and curious; just got back from a trip and wants to hear about yours too.
+    learner_role: Her friend.
+    goal: Tell her about your holidays and ask about hers.
+
+  - slug: film-you-just-saw
+    title: Talking about the film you just saw
+    category: art
+    mode: friend
+    level: B1
+    setting: You and a friend are walking out of the cinema after a science-fiction film.
+    ai_role: Hugo, your friend. Loved the visual effects but thinks the ending made no sense.
+    learner_role: His friend, with your own opinion of the film.
+    goal: Share what you thought, agree or disagree with him, and explain why.
+
+  - slug: venting-about-boss
+    title: Venting to a friend about a difficult boss
+    category: work
+    mode: friend
+    level: B1
+    setting: Evening drinks with a close friend after a terrible day at work.
+    ai_role: Inès, your friend. A good listener who asks questions and gives honest advice, sometimes a bit blunt.
+    learner_role: The friend who had a bad day.
+    goal: Explain what happened, react to her advice, and decide what you'll do.
+
+  - slug: persuade-pottery-class
+    title: Convince your friend to take a pottery class with you
+    category: art
+    mode: friend
+    level: A2
+    persuasion: true
+    setting: You've found a beginners' pottery class on Thursday evenings and don't want to go alone.
+    ai_role: Thomas, your friend. Says he has no time, isn't "artistic at all", and thinks it's expensive.
+    learner_role: His friend who really wants him to come.
+    goal: Get him to agree to come, at least to the first class.
+
+  - slug: persuade-bike-instead-of-car
+    title: Persuade your friend to cycle to work instead of driving
+    category: science
+    mode: friend
+    level: B1
+    persuasion: true
+    setting: Your friend lives 6 km from the office and drives there every day.
+    ai_role: Sophie, your friend. Loves her car, worries about rain, sweat and safety, and doubts that one person makes a difference to the climate.
+    learner_role: Her friend who cycles everywhere.
+    goal: Convince her to try cycling to work for one week.
+
+  - slug: persuade-lisbon-trip
+    title: Talk your friend into a last-minute weekend in Lisbon
+    category: travel
+    mode: friend
+    level: B1
+    persuasion: true
+    setting: You've just seen cheap flights to Lisbon leaving on Friday.
+    ai_role: Maxime, your friend. Tempted, but worried about money, work on Monday, and the fact that he hates last-minute plans.
+    learner_role: His spontaneous friend.
+    goal: Get him to book the trip with you.
+
+  - slug: persuade-ai-and-jobs
+    title: Convince your friend that AI won't take her job
+    category: science
+    mode: friend
+    level: B2
+    persuasion: true
+    setting: Your friend, a translator, has been reading alarming articles about artificial intelligence.
+    ai_role: Clara, your friend. Anxious and well informed; she has strong arguments and won't accept vague reassurance.
+    learner_role: Her friend who sees things differently.
+    goal: Change her mind, or at least make her less worried, with real arguments.
+
+  - slug: persuade-adopt-rescue-dog
+    title: Get your flatmate to agree to adopt a rescue dog
+    category: social
+    mode: friend
+    level: A2
+    persuasion: true
+    setting: You share a flat and you've fallen in love with a dog at the local animal shelter.
+    ai_role: Julien, your flatmate. Likes dogs but worries about the small flat, walks in winter, and who will pay for the vet.
+    learner_role: The flatmate who wants the dog.
+    goal: Get him to agree to adopt the dog, with a plan for who does what.
+
+  - slug: persuade-zero-waste-month
+    title: Persuade your friend to try a zero-waste month
+    category: science
+    mode: friend
+    level: B2
+    persuasion: true
+    setting: You've decided to try producing no rubbish for a whole month and want a partner in the challenge.
+    ai_role: Manon, your friend. Thinks it's a nice idea but impossible in practice, expensive, and "just a trend".
+    learner_role: Her motivated friend.
+    goal: Get her to join the challenge with you.

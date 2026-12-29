@@ -1,0 +1,177 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.picker-title {
+  font-size: 22px;
+  color: var(--ink-deep);
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mode {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  text-align: left;
+}
+
+.mode span {
+  color: var(--text-soft);
+}
+
+.mode.formal.active {
+  border-color: var(--ink);
+  background: var(--ink-wash);
+}
+
+.mode.friend.active {
+  border-color: #e0b300;
+  background: #fff6cf;
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 5px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 15px;
+}
+
+.chip.active {
+  border-color: var(--ink-deep);
+  background: var(--ink-deep);
+  color: #fff;
+}
+
+.scenario-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+/* Each category has its own colour, shown as the card's top edge and tag. */
+.scenario-card {
+  --cat: var(--ink);
+  --cat-wash: var(--ink-wash);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  border: 1.5px solid var(--line);
+  border-top: 5px solid var(--cat);
+  border-radius: 10px;
+  background: var(--paper);
+  text-align: left;
+}
+
+.scenario-card:hover {
+  border-color: var(--cat);
+  border-top-width: 5px;
+}
+
+.cat-social {
+  --cat: #d6336c;
+  --cat-wash: #fde7ef;
+}
+
+.cat-work {
+  --cat: var(--ink);
+  --cat-wash: var(--ink-wash);
+}
+
+.cat-science {
+  --cat: #0f8b8d;
+  --cat-wash: #e0f4f4;
+}
+
+.cat-art {
+  --cat: #7b4bd8;
+  --cat-wash: #efe8fc;
+}
+
+.cat-travel {
+  --cat: #d98a00;
+  --cat-wash: #fff1d6;
+}
+
+.scenario-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cat-tag,
+.persuade-tag,
+.level-tag {
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cat-tag {
+  background: var(--cat-wash);
+  color: var(--cat);
+}
+
+.persuade-tag {
+  background: var(--highlighter);
+  color: var(--ink-deep);
+}
+
+.level-tag {
+  background: var(--seyes-light);
+  color: var(--text-soft);
+}
+
+.scenario-title {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.scenario-goal {
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.free-chat {
+  color: var(--text-soft);
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .mode-switch {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
-import Chat from './components/Chat'
+import Conversation from './components/Conversation'
 import Flashcard from './components/Flashcard'
+import Learn from './components/Learn'
 import Placement from './components/Placement'
 import { sameWord } from './types'
-import type { Card, Message, PracticeResult } from './types'
+import type { Card, Message, ScenarioResult } from './types'
 import './App.css'
 
-type View = 'flashcards' | 'chat' | 'placement'
+type View = 'chat' | 'learn' | 'flashcards' | 'placement'
 
 const LANGUAGES = {
   French: 'French',
@@ -28,8 +29,9 @@ function App() {
   // Lifted up from Chat, so the conversation survives switching tabs.
   const [language, setLanguage] = useState<Language>(LANGUAGES.French)
   const [messages, setMessages] = useState<Message[]>([])
-  const [conceptId, setConceptId] = useState<number | null>(null)
-  const [practiceResult, setPracticeResult] = useState<PracticeResult | null>(null)
+  const [scenarioSlug, setScenarioSlug] = useState<string | null>(null)
+  const [inChat, setInChat] = useState(false) // false shows the list of scenarios
+  const [scenarioResult, setScenarioResult] = useState<ScenarioResult | null>(null)
   const [cardIndex, setCardIndex] = useState(0)
 
   // Lifted up from Flashcard, so the tab label and the chat can use them too.
@@ -63,16 +65,22 @@ function App() {
 
           <nav className="tabs">
             <button
-              className={`tab tab-cards ${view === 'flashcards' ? 'active' : ''}`}
-              onClick={() => setView('flashcards')}
-            >
-              Flashcards ({cards.length})
-            </button>
-            <button
               className={`tab tab-chat ${view === 'chat' ? 'active' : ''}`}
               onClick={() => setView('chat')}
             >
               Conversation
+            </button>
+            <button
+              className={`tab tab-learn ${view === 'learn' ? 'active' : ''}`}
+              onClick={() => setView('learn')}
+            >
+              Learn
+            </button>
+            <button
+              className={`tab tab-cards ${view === 'flashcards' ? 'active' : ''}`}
+              onClick={() => setView('flashcards')}
+            >
+              Flashcards ({cards.length})
             </button>
             <button
               className={`tab tab-placement ${view === 'placement' ? 'active' : ''}`}
@@ -96,7 +104,7 @@ function App() {
         )}
 
         {view === 'chat' && (
-          <Chat
+          <Conversation
             language={language}
             onLanguageChange={(value) => {
               if (isLanguage(value)) setLanguage(value)
@@ -106,15 +114,19 @@ function App() {
             setMessages={setMessages}
             cards={cards}
             onCardSaved={addCard}
-            conceptId={conceptId}
-            onConceptChange={setConceptId}
-            result={practiceResult}
-            setResult={setPracticeResult}
+            scenarioSlug={scenarioSlug}
+            onScenarioChange={setScenarioSlug}
+            inChat={inChat}
+            setInChat={setInChat}
+            result={scenarioResult}
+            setResult={setScenarioResult}
           />
         )}
 
+        {view === 'learn' && <Learn />}
+
         {view === 'placement' && <Placement />}
-  </main>
+      </main>
     </div>
   )
 }
