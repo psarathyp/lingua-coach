@@ -109,6 +109,7 @@ export type Scenario = {
   ai_role: string
   learner_role: string
   goal: string
+  custom: boolean // made from the learner's own topic
 }
 
 export type ScenarioList = {
