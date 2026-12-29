@@ -137,13 +137,14 @@ def reply_with_llm(instructions: str, messages: list[ChatMessage]) -> str:
     return response.output_text
 
 
-def assess_with_llm(instructions: str, conversation: str) -> UsageAssessment:
+def assess_with_llm(instructions: str, conversation: str, output_model=UsageAssessment):
+    """Score a conversation; output_model is the structured shape to return."""
     try:
         response = client.responses.parse(
             model=MODEL,
             instructions=instructions,
             input=conversation,
-            text_format=UsageAssessment,
+            text_format=output_model,
         )
     except OpenAIError as err:
         raise RuntimeError(f"AI service error: {err}") from err

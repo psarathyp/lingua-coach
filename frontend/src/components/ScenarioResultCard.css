@@ -1,0 +1,73 @@
+.scenario-result {
+  align-self: stretch;
+  margin-top: 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.scenario-result-head {
+  padding: 12px 16px;
+  background: var(--highlighter);
+  color: var(--ink-deep);
+  font-size: 18px;
+}
+
+.ratings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 0;
+}
+
+.rating {
+  display: grid;
+  grid-template-columns: 110px auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.rating-name {
+  font-weight: 600;
+}
+
+.rating-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.rating-dot {
+  width: 22px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--seyes-light);
+}
+
+.rating-dot.on {
+  background: var(--mint);
+}
+
+.rating-label {
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.scenario-summary {
+  margin: 12px 16px 0;
+}
+
+.scenario-result h4 {
+  margin: 12px 16px 0;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+
+.scenario-result ul {
+  margin: 4px 16px 14px;
+  padding-left: 18px;
+}
+
+.scenario-result > :last-child {
+  margin-bottom: 14px;
+}

@@ -1,0 +1,63 @@
+.exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exercises-muted {
+  color: var(--text-soft);
+}
+
+.exercise-progress {
+  display: flex;
+  gap: 6px;
+}
+
+.exercise-progress .dot {
+  width: 30px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--seyes-light);
+}
+
+.exercise-progress .dot.done {
+  background: var(--seyes);
+}
+
+.exercise-progress .dot.now {
+  background: var(--red-pen);
+}
+
+.exercise-prompt {
+  padding: 14px 18px;
+  border-left: 5px solid var(--red-pen);
+  border-radius: 6px;
+  background: var(--red-wash);
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.exercise-next {
+  align-self: flex-start;
+}
+
+.exercises-done h3 {
+  margin: 0;
+  font-size: 26px;
+  color: var(--ink-deep);
+}
+
+.exercises-done .up {
+  color: var(--mint);
+  font-weight: 600;
+}
+
+.exercises-done .down {
+  color: var(--red-pen);
+  font-weight: 600;
+}
+
+.exercises-actions {
+  display: flex;
+  gap: 10px;
+}

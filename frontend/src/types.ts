@@ -53,7 +53,7 @@ export type PlacementState = {
   result_level: string | null
 }
 
-// ---------- Concept practice ----------
+// ---------- Learn tab ----------
 
 export type PracticeConcept = {
   id: number
@@ -72,13 +72,56 @@ export type PracticeOptions = {
   concepts: PracticeConcept[]
 }
 
-export type PracticeResult = {
-  rating: number
-  rating_label: string
-  score: number
-  summary: string
-  evidence: string[]
-  mistakes: string[]
+export type ConceptDetail = {
+  id: number
+  slug: string
+  level: string
+  kind: string
+  name: string
+  description: string
+  examples: { text: string; translation: string }[]
+}
+
+export type LessonExercise = {
+  prompt: string
+  options: string[]
+  correct_index: number
+  explanation: string
+}
+
+export type ExerciseResult = {
   previous_mastery: number
   mastery: number
+}
+
+// ---------- Conversation scenarios ----------
+
+export type ScenarioMode = 'formal' | 'friend'
+
+export type Scenario = {
+  slug: string
+  title: string
+  category: 'social' | 'work' | 'science' | 'art' | 'travel'
+  mode: ScenarioMode
+  level: string
+  persuasion: boolean
+  setting: string
+  ai_role: string
+  learner_role: string
+  goal: string
+}
+
+export type ScenarioList = {
+  language: string
+  level: string
+  scenarios: Scenario[]
+}
+
+export type ScenarioResult = {
+  goal_rating: number
+  register_rating: number
+  language_rating: number
+  summary: string
+  better_phrases: string[]
+  register_slips: string[]
 }
