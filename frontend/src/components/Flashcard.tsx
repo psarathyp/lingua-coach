@@ -19,7 +19,7 @@ function Flashcard({ cards, loading, error, index, setIndex }: FlashcardProps) {
   }
 
   if (error) {
-    return <p className="error">Couldn't load cards: {error}</p>
+    return <p className="error-text">Couldn't load cards: {error}</p>
   }
 
   if (cards.length === 0) {
@@ -44,7 +44,10 @@ function Flashcard({ cards, loading, error, index, setIndex }: FlashcardProps) {
         Card {index + 1} of {cards.length}
       </p>
 
-      <button className="card-face" onClick={() => setFlipped(!flipped)}>
+      <button
+        className={flipped ? 'card-face flipped' : 'card-face'}
+        onClick={() => setFlipped(!flipped)}
+      >
         {flipped ? (
           <>
             <span className="meaning">{card.meaning}</span>
@@ -58,8 +61,12 @@ function Flashcard({ cards, loading, error, index, setIndex }: FlashcardProps) {
       <p className="hint">Click the card to flip it</p>
 
       <div className="controls">
-        <button onClick={goPrevious}>← Previous</button>
-        <button onClick={goNext}>Next →</button>
+        <button className="btn-quiet" onClick={goPrevious}>
+          Previous
+        </button>
+        <button className="btn-primary" onClick={goNext}>
+          Next card
+        </button>
       </div>
     </section>
   )

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
+import AccentBar from './AccentBar'
 import FeedbackNote from './FeedbackNote'
 import PracticeResultCard from './PracticeResultCard'
 import { sameWord } from '../types'
@@ -53,6 +54,8 @@ function Chat({
   const [options, setOptions] = useState<PracticeOptions | null>(null)
 
   const bottomRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const caretRef = useRef<number | null>(null) // where to put the cursor after an accent is added
 
   // Scroll to the newest message whenever the list grows.
   useEffect(() => {
@@ -72,6 +75,25 @@ function Chat({
   // In practice mode the language is the learner's, not the dropdown's.
   const chatLanguage = practising && options ? options.language : language
   const learnerMessages = messages.filter((m) => m.role === 'user').length
+
+  // After React puts the new text in the box, move the cursor to just after the
+  // inserted letter. A layout effect runs before the browser handles the next key.
+  useLayoutEffect(() => {
+    if (caretRef.current !== null && inputRef.current) {
+      inputRef.current.focus()
+      inputRef.current.setSelectionRange(caretRef.current, caretRef.current)
+      caretRef.current = null
+    }
+  }, [draft])
+
+  // Put a letter from the accent bar where the cursor is (replacing any selection).
+  function insertAtCursor(text: string) {
+    const input = inputRef.current
+    const start = input?.selectionStart ?? draft.length
+    const end = input?.selectionEnd ?? draft.length
+    caretRef.current = start + text.length
+    setDraft(draft.slice(0, start) + text + draft.slice(end))
+  }
 
   function startNewConversation() {
     setMessages([])
@@ -229,7 +251,7 @@ function Chat({
               <optgroup label={`Suggested for you (${options.level})`}>
                 {options.suggested.map((c) => (
                   <option key={`s${c.id}`} value={c.id}>
-                    {c.name} · {Math.round(c.mastery * 100)}%
+                    {c.name} ({Math.round(c.mastery * 100)}% mastered)
                   </option>
                 ))}
               </optgroup>
@@ -238,7 +260,7 @@ function Chat({
               <optgroup label="All topics">
                 {options.concepts.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.level} · {c.name}
+                    {c.name} ({c.level})
                   </option>
                 ))}
               </optgroup>
@@ -265,6 +287,7 @@ function Chat({
 
         <button
           type="button"
+          className="btn-quiet"
           onClick={startNewConversation}
           disabled={busy || messages.length === 0}
         >
@@ -304,7 +327,7 @@ function Chat({
 
         {result && concept && <PracticeResultCard result={result} conceptName={concept.name} />}
 
-        {error && <p className="chat-error">{error}</p>}
+        {error && <p className="chat-error error-text">{error}</p>}
 
         <div ref={bottomRef} />
       </div>
@@ -312,7 +335,7 @@ function Chat({
       {practising && !result && (
         <button
           type="button"
-          className="finish"
+          className="btn-quiet finish"
           onClick={finishPractice}
           disabled={busy || learnerMessages < MIN_MESSAGES_TO_FINISH}
           title={
@@ -327,15 +350,18 @@ function Chat({
 
       <form className="chat-input" onSubmit={handleSubmit}>
         <input
+          ref={inputRef}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder={result ? 'Start a new conversation to keep going' : `Write in ${chatLanguage}…`}
           disabled={!!result}
         />
-        <button type="submit" disabled={busy || !draft.trim() || !!result}>
+        <button type="submit" className="btn-primary" disabled={busy || !draft.trim() || !!result}>
           Send
         </button>
       </form>
+
+      <AccentBar language={chatLanguage} onInsert={insertAtCursor} disabled={!!result} />
     </section>
   )
 }

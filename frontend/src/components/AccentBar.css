@@ -1,0 +1,40 @@
+/* Little keycaps under the text box. */
+
+.accent-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.key {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  border: 1.5px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink-deep);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.key:hover:not(:disabled) {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.key:active:not(:disabled) {
+  border-bottom-width: 1.5px;
+  transform: translateY(1.5px);
+}
+
+.key.shift.on {
+  background: var(--ink);
+  border-color: var(--ink-deep);
+  color: #fff;
+}
+
+.key:disabled {
+  opacity: 0.4;
+}
