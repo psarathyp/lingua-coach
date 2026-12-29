@@ -51,6 +51,14 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-29 · Split Conversation into social and work scenarios with formal and fri… ([#17](https://github.com/psarathyp/lingua-coach/pull/17))
+Merged by @psarathyp
+
+…end modes; add Learn tab with lessons and exercises
+
+Commits:
+- Split Conversation into social and work scenarios with formal and fri…
+
 ### 2026-12-29 · Notebook design: Seyès paper, red-pen corrections, divider tabs, acce… ([#16](https://github.com/psarathyp/lingua-coach/pull/16))
 Merged by @psarathyp
 
