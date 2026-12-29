@@ -40,6 +40,86 @@
   background: #fff6cf;
 }
 
+.own-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--seyes);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.own-topic-label {
+  font-weight: 600;
+}
+
+.own-topic textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  font: inherit;
+  resize: vertical;
+}
+
+.own-topic textarea:focus {
+  border-color: var(--ink);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ink-wash);
+}
+
+.own-topic-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.own-topic-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-soft);
+}
+
+.own-topic-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.picker-subtitle {
+  margin: 4px 0 0;
+  font-size: 17px;
+  color: var(--text-soft);
+}
+
+.own-card {
+  position: relative;
+}
+
+.own-card .scenario-card {
+  padding-bottom: 36px;
+}
+
+.own-card .remove {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-soft);
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.own-card .remove:hover {
+  color: var(--red-pen);
+}
+
 .category-chips {
   display: flex;
   flex-wrap: wrap;

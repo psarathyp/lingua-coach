@@ -39,7 +39,17 @@ function Conversation({ scenarioSlug, onScenarioChange, inChat, setInChat, ...ch
   if (!list) return <p>Loading scenarios…</p>
 
   if (!inChat) {
-    return <ScenarioPicker list={list} onPick={(s) => begin(s.slug)} onFreeChat={() => begin(null)} />
+    return (
+      <ScenarioPicker
+        list={list}
+        onPick={(s) => begin(s.slug)}
+        onFreeChat={() => begin(null)}
+        onCreated={(s) => setList({ ...list, scenarios: [s, ...list.scenarios] })}
+        onDeleted={(slug) =>
+          setList({ ...list, scenarios: list.scenarios.filter((s) => s.slug !== slug) })
+        }
+      />
+    )
   }
 
   const scenario = list.scenarios.find((s) => s.slug === scenarioSlug) ?? null

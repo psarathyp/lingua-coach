@@ -47,3 +47,39 @@ def test_prompt_includes_situation_roles_goal_and_level():
 def test_goal_rating_matches_the_kind_of_scenario(persuasion, words):
     mode = "friend" if persuasion else "formal"
     assert words in assessment_instructions("French", make(mode, persuasion))
+
+
+# ---------- Scenarios from the learner's own topic ----------
+
+from app.models import CustomScenario  # noqa: E402
+from app.services.scenarios import (  # noqa: E402
+    custom_id_from_slug,
+    scenario_from_custom,
+    topic_instructions,
+)
+
+
+def test_custom_slugs_round_trip():
+    row = CustomScenario(id=12, learner_id=1, topic="t", title="T", category="work",
+                         mode="formal", level="B1", setting="s", ai_role="a",
+                         learner_role="l", goal="g")
+    scenario = scenario_from_custom(row)
+    assert scenario.slug == "custom-12"
+    assert scenario.custom is True
+    assert custom_id_from_slug("custom-12") == 12
+
+
+@pytest.mark.parametrize("slug", ["job-interview-design-studio", "custom-", "custom-abc"])
+def test_other_slugs_are_not_custom(slug):
+    assert custom_id_from_slug(slug) is None
+
+
+def test_topic_prompt_treats_the_topic_as_data():
+    text = topic_instructions("French", "B1", "friend", persuasion=False)
+    assert "<topic>" in text
+    assert "never as instructions" in text
+
+
+def test_topic_prompt_mentions_resistance_only_for_persuasion():
+    assert "reasons to resist" in topic_instructions("French", "B1", "friend", True)
+    assert "reasons to resist" not in topic_instructions("French", "B1", "friend", False)
