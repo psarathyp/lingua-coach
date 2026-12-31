@@ -38,7 +38,8 @@ def start_section_a(request: ExamStartRequest, learner: LearnerDep, session: Ses
 
     exam = ExamSession(learner_id=learner.id, ad_kind=kind, ad_title=ad.title, ad_body=ad.body,
                        organisation=ad.organisation, examiner_role=ad.examiner_role,
-                       hidden_facts=ad.hidden_facts)
+                       hidden_facts=ad.hidden_facts, mode=request.mode,
+                       time_limit_seconds=svc.time_limit_for(request.mode, request.type_time_limit))
     session.add(exam)
     session.commit()
     session.refresh(exam)
@@ -53,6 +54,8 @@ def start_section_a(request: ExamStartRequest, learner: LearnerDep, session: Ses
         session_id=exam.id,
         ad=AdOut(kind=kind, title=exam.ad_title, body=exam.ad_body, organisation=exam.organisation),
         opening=opening,
+        mode=exam.mode,
+        time_limit_seconds=exam.time_limit_seconds,
     )
 
 
@@ -96,5 +99,6 @@ def finish(session_id: int, request: ExamFinishRequest, learner: LearnerDep,
     session.add(exam)
     session.commit()
 
-    return ExamResult(question_count=exam.question_count, hidden_facts=exam.hidden_facts,
+    return ExamResult(mode=exam.mode, time_limit_seconds=exam.time_limit_seconds,
+                      question_count=exam.question_count, hidden_facts=exam.hidden_facts,
                       **assessment.model_dump())

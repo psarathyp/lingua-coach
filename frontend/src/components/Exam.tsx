@@ -1,10 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import AccentBar from './AccentBar'
-import type { ExamAd, ExamResult, ExamStart } from '../types'
+import { useRecorder } from '../hooks/useRecorder'
+import type { ExamAd, ExamMode, ExamResult, ExamStart } from '../types'
 import './Exam.css'
 
-const SECTION_A_SECONDS = 5 * 60
+const MAX_ANSWER_SECONDS = 60 // one spoken answer stops recording by itself after this
+const TYPE_LIMITS: { value: number | null; label: string }[] = [
+  { value: 600, label: '10 minutes' },
+  { value: 900, label: '15 minutes' },
+  { value: null, label: 'No limit' },
+]
 const TARGET_MIN = 10
 const TARGET_MAX = 15
 const MIN_MESSAGES = 3 // matches the backend
@@ -47,7 +53,12 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
 function Exam() {
   const [phase, setPhase] = useState<Phase>('intro')
   const [kind, setKind] = useState<string | null>(null)
-  const [timed, setTimed] = useState(true)
+  const [mode, setMode] = useState<ExamMode>('type')
+  const [typeLimit, setTypeLimit] = useState<number | null>(600)
+  const [timeLimit, setTimeLimit] = useState<number | null>(null) // of the running call
+  const [recordingFor, setRecordingFor] = useState(0)
+  const [transcribing, setTranscribing] = useState(false)
+  const recorder = useRecorder()
   const [sessionId, setSessionId] = useState<number | null>(null)
   const [ad, setAd] = useState<ExamAd | null>(null)
   const [lines, setLines] = useState<Line[]>([])
@@ -64,8 +75,10 @@ function Exam() {
   const bottomRef = useRef<HTMLDivElement>(null)
   const linesRef = useRef<Line[]>([]) // the latest lines, for the timer's automatic finish
 
-  const remaining = SECTION_A_SECONDS - elapsed
+  const timed = timeLimit !== null
+  const remaining = (timeLimit ?? 0) - elapsed
   const timeUp = timed && remaining <= 0
+  const speaking = mode === 'speak'
   const candidateMessages = lines.filter((l) => l.role === 'user').length
 
   useEffect(() => {
@@ -80,13 +93,29 @@ function Exam() {
     return () => clearInterval(id)
   }, [phase])
 
-  // In timed mode, the call ends at five minutes, like in the exam.
+  // When the time limit is reached, the call ends, like in the exam.
   useEffect(() => {
     if (phase === 'running' && timeUp && !scoring) {
+      if (recorder.status === 'recording') recorder.stop() // time's up: drop the unfinished answer
       finish()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeUp, phase])
+
+  // Count the seconds of the current spoken answer, and stop it at the maximum.
+  useEffect(() => {
+    if (recorder.status !== 'recording') {
+      setRecordingFor(0)
+      return
+    }
+    const id = setInterval(() => setRecordingFor((s) => s + 1), 1000)
+    return () => clearInterval(id)
+  }, [recorder.status])
+
+  useEffect(() => {
+    if (recordingFor >= MAX_ANSWER_SECONDS) stopAndSend()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recordingFor])
 
   useLayoutEffect(() => {
     if (caretRef.current !== null && inputRef.current) {
@@ -108,8 +137,13 @@ function Exam() {
     setBusy(true)
     setError(null)
     try {
-      const data = await postJson<ExamStart>('/api/exam/section-a', { ad_kind: kind })
+      const data = await postJson<ExamStart>('/api/exam/section-a', {
+        ad_kind: kind,
+        mode,
+        type_time_limit: typeLimit,
+      })
       setSessionId(data.session_id)
+      setTimeLimit(data.time_limit_seconds)
       setAd(data.ad)
       setLines([{ role: 'assistant', content: data.opening }])
       setQuestions(0)
@@ -123,14 +157,19 @@ function Exam() {
     }
   }
 
-  async function send(event: FormEvent<HTMLFormElement>) {
+  function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const text = draft.trim()
-    if (!text || busy || timeUp || sessionId === null) return
-
-    const updated: Line[] = [...lines, { role: 'user', content: text }]
-    setLines(updated)
+    if (!text) return
     setDraft('')
+    sendText(text)
+  }
+
+  // Sends one thing the candidate said (typed or transcribed) and gets the examiner's answer.
+  async function sendText(text: string) {
+    if (busy || timeUp || sessionId === null) return
+    const updated: Line[] = [...linesRef.current, { role: 'user', content: text }]
+    setLines(updated)
     setBusy(true)
     setError(null)
     try {
@@ -144,6 +183,27 @@ function Exam() {
       setError(err instanceof Error ? err.message : 'Something went wrong')
     } finally {
       setBusy(false)
+    }
+  }
+
+  async function stopAndSend() {
+    const recording = await recorder.stop()
+    if (!recording) return
+    setTranscribing(true)
+    setError(null)
+    try {
+      const form = new FormData()
+      form.append('audio', recording.blob, recording.filename)
+      const response = await fetch('/api/speech/transcribe', { method: 'POST', body: form })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        throw new Error(typeof data.detail === 'string' ? data.detail : `Server answered ${response.status}`)
+      }
+      await sendText(data.text)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong')
+    } finally {
+      setTranscribing(false)
     }
   }
 
@@ -179,8 +239,8 @@ function Exam() {
         <p className="exam-lead">
           You'll see an everyday advertisement. Phone the number in it to find out more: the
           examiner plays the person who answers, and only tells you what you ask. Aim for 10 to
-          15 questions in five minutes, stay polite (vous), and keep it sounding like a real call:
-          say why you're calling, react to the answers, and close the call properly.
+          15 questions, stay polite (vous), and keep it sounding like a real call: say why you're
+          calling, react to the answers, and close the call properly.
         </p>
 
         <div className="exam-kinds" role="radiogroup" aria-label="Type of advertisement">
@@ -197,10 +257,47 @@ function Exam() {
           ))}
         </div>
 
-        <label className="exam-timed">
-          <input type="checkbox" checked={timed} onChange={(e) => setTimed(e.target.checked)} />
-          Five-minute timer, like the real exam
-        </label>
+        <div className="exam-modes" role="radiogroup" aria-label="How you'll answer">
+          <button
+            role="radio"
+            aria-checked={mode === 'type'}
+            className={mode === 'type' ? 'exam-mode active' : 'exam-mode'}
+            onClick={() => setMode('type')}
+          >
+            <strong>Type</strong>
+            <span>More time, to learn the task and build your questions.</span>
+          </button>
+          <button
+            role="radio"
+            aria-checked={mode === 'speak'}
+            className={mode === 'speak' ? 'exam-mode active' : 'exam-mode'}
+            onClick={() => setMode('speak')}
+            disabled={recorder.status === 'unsupported'}
+          >
+            <strong>Speak</strong>
+            <span>
+              {recorder.status === 'unsupported'
+                ? "This browser can't record audio."
+                : 'Five minutes, like the real exam. Uses your microphone.'}
+            </span>
+          </button>
+        </div>
+
+        {mode === 'type' && (
+          <div className="exam-limits" role="radiogroup" aria-label="Time limit">
+            {TYPE_LIMITS.map((l) => (
+              <button
+                key={l.label}
+                role="radio"
+                aria-checked={typeLimit === l.value}
+                className={typeLimit === l.value ? 'chip active' : 'chip'}
+                onClick={() => setTypeLimit(l.value)}
+              >
+                {l.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         <button className="btn-primary exam-start" onClick={start} disabled={busy}>
           {busy ? 'Preparing the advertisement…' : 'Show me the advertisement'}
@@ -260,7 +357,42 @@ function Exam() {
         <div ref={bottomRef} />
       </div>
 
-      {phase === 'running' && (
+      {phase === 'running' && speaking && (
+        <div className="speak-controls">
+          {recorder.status === 'recording' ? (
+            <button className="mic recording" onClick={stopAndSend}>
+              <span className="mic-dot" aria-hidden="true" />
+              Stop and send ({MAX_ANSWER_SECONDS - recordingFor}s)
+            </button>
+          ) : (
+            <button
+              className="mic"
+              onClick={recorder.start}
+              disabled={busy || transcribing || timeUp || scoring || recorder.status === 'denied'}
+            >
+              <span className="mic-dot" aria-hidden="true" />
+              {transcribing ? 'Transcribing…' : busy ? 'The examiner is answering…' : 'Speak'}
+            </button>
+          )}
+          {recorder.status === 'denied' ? (
+            <p className="error-text">
+              The microphone is blocked. Allow it in your browser's address bar, or start a typed
+              practice instead.
+            </p>
+          ) : (
+            <p className="speak-hint">Click Speak, ask your question out loud, then click Stop and send.</p>
+          )}
+          <button
+            className="btn-quiet exam-hangup"
+            onClick={finish}
+            disabled={busy || transcribing || scoring || recorder.status === 'recording' || candidateMessages < MIN_MESSAGES}
+          >
+            {scoring ? 'Marking your call…' : 'Hang up and get my marks'}
+          </button>
+        </div>
+      )}
+
+      {phase === 'running' && !speaking && (
         <>
           <form className="chat-input" onSubmit={send}>
             <input
@@ -300,7 +432,13 @@ function Exam() {
             </div>
             <div>
               <span className="exam-result-number">{clock(elapsed)}</span>
-              <span className="exam-result-caption">time used</span>
+              <span className="exam-result-caption">
+                {result.mode === 'speak'
+                  ? 'spoken, 5-minute limit'
+                  : result.time_limit_seconds
+                    ? `typed, ${result.time_limit_seconds / 60}-minute limit`
+                    : 'typed, no limit'}
+              </span>
             </div>
           </div>
 
