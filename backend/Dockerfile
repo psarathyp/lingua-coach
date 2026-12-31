@@ -15,4 +15,6 @@ COPY . .
 EXPOSE 8000
 
 # fastapi dev reloads on code changes; --host 0.0.0.0 makes it reachable from outside the container.
-CMD ["fastapi", "dev", "app/main.py", "--host", "0.0.0.0", "--port", "8000"]
+# Migrations run first, so the tables always match the models; if one fails, the server doesn't start.
+# exec hands the process over to fastapi, so it receives Docker's stop signal directly.
+CMD ["sh", "-c", "alembic upgrade head && exec fastapi dev app/main.py --host 0.0.0.0 --port 8000"]

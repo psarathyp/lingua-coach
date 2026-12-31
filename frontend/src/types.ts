@@ -126,3 +126,32 @@ export type ScenarioResult = {
   better_phrases: string[]
   register_slips: string[]
 }
+
+// ---------- Exam practice (TEF Canada oral, section A) ----------
+
+export type ExamAd = {
+  kind: string
+  title: string
+  body: string
+  organisation: string
+}
+
+export type ExamStart = {
+  session_id: number
+  ad: ExamAd
+  opening: string
+}
+
+export type ExamResult = {
+  question_count: number
+  questions_asked: string[]
+  question_variety: number
+  politeness: number
+  interaction: number
+  language: number
+  estimated_level: string
+  missed_information: string[]
+  better_questions: string[]
+  summary: string
+  hidden_facts: string[]
+}

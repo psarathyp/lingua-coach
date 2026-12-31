@@ -11,6 +11,8 @@
   --highlighter: #ffd93d; /* what went well */
   --mint: #1f9d6b; /* correct */
   --mint-wash: #e3f5ed;
+  --violet: #7b4bd8; /* exam practice */
+  --violet-wash: #efe8fc;
   --seyes: #c9c4ee; /* main ruling of the notebook */
   --seyes-light: #eeecfa; /* the fine lines in between */
   --paper: #ffffff;
@@ -112,6 +114,40 @@ select {
 
 .error-text {
   color: var(--red-pen);
+}
+
+/* Ratings out of 4, used by the scenario feedback and the exam marks */
+
+.rating {
+  display: grid;
+  grid-template-columns: 110px auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.rating-name {
+  font-weight: 600;
+}
+
+.rating-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.rating-dot {
+  width: 22px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--seyes-light);
+}
+
+.rating-dot.on {
+  background: var(--mint);
+}
+
+.rating-label {
+  color: var(--text-soft);
+  font-size: 15px;
 }
 
 /* Multiple-choice questions, used by the placement test and the Learn exercises */
