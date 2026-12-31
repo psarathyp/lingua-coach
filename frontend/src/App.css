@@ -4,7 +4,7 @@
   background: var(--ink);
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(224, 185, 185, 0.07) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 32px 32px;
   color: #fff;
 }
@@ -70,6 +70,11 @@
 .tab-learn {
   --tab-colour: var(--red-pen);
   --tab-wash: var(--red-wash);
+}
+
+.tab-exam {
+  --tab-colour: var(--violet);
+  --tab-wash: var(--violet-wash);
 }
 
 .tab-placement {

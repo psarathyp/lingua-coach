@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Conversation from './components/Conversation'
+import Exam from './components/Exam'
 import Flashcard from './components/Flashcard'
 import Learn from './components/Learn'
 import Placement from './components/Placement'
@@ -7,7 +8,7 @@ import { sameWord } from './types'
 import type { Card, Message, ScenarioResult } from './types'
 import './App.css'
 
-type View = 'chat' | 'learn' | 'flashcards' | 'placement'
+type View = 'chat' | 'learn' | 'exam' | 'flashcards' | 'placement'
 
 const LANGUAGES = {
   French: 'French',
@@ -77,6 +78,12 @@ function App() {
               Learn
             </button>
             <button
+              className={`tab tab-exam ${view === 'exam' ? 'active' : ''}`}
+              onClick={() => setView('exam')}
+            >
+              Exam practice
+            </button>
+            <button
               className={`tab tab-cards ${view === 'flashcards' ? 'active' : ''}`}
               onClick={() => setView('flashcards')}
             >
@@ -124,6 +131,8 @@ function App() {
         )}
 
         {view === 'learn' && <Learn />}
+
+        {view === 'exam' && <Exam />}
 
         {view === 'placement' && <Placement />}
       </main>
