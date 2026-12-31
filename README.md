@@ -51,6 +51,14 @@ npm run dev
 This section fills itself in. Whenever a pull request is merged into `main`, a GitHub Action adds an entry with the date, the PR title, its description, and the list of commits. Newest changes are at the top.
 
 <!-- CHANGELOG:START -->
+### 2026-12-31 · Add exam oral section A practice: generated ads, examiner role-play, … ([#19](https://github.com/psarathyp/lingua-coach/pull/19))
+Merged by @psarathyp
+
+* Practice conversational skills in exam mode
+
+Commits:
+- Add exam oral section A practice: generated ads, examiner role-play, …
+
 ### 2026-12-29 · Let learners create conversation scenarios from their own topic ([#18](https://github.com/psarathyp/lingua-coach/pull/18))
 Merged by @psarathyp
 
