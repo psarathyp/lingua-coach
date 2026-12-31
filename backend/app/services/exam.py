@@ -32,6 +32,11 @@ AD_KINDS = {
 }
 
 
+def time_limit_for(mode: str, type_time_limit: int | None) -> int | None:
+    """Speaking is always five minutes, like the exam; typing gets the chosen limit."""
+    return SECTION_A_SECONDS if mode == "speak" else type_time_limit
+
+
 def pick_kind(requested: str | None) -> str:
     return requested if requested in AD_KINDS else random.choice(list(AD_KINDS))
 
@@ -77,8 +82,16 @@ def examiner_instructions(session: ExamSession) -> str:
 
 
 def assessment_instructions(session: ExamSession) -> str:
+    if session.mode == "speak":
+        how = ("The candidate SPOKE their lines; they were transcribed automatically. Judge them "
+               "as speech: ignore punctuation and capital letters, but do count grammar and "
+               "vocabulary mistakes you can see in the transcript.\n\n")
+    else:
+        how = ("The candidate TYPED their lines, with more time than the real exam's five "
+               "minutes. Judge the language as you would speech, and don't reward length alone.\n\n")
     return (
-        "You are a TEF Canada oral examiner marking section A. The candidate read this "
+        how
+        + "You are a TEF Canada oral examiner marking section A. The candidate read this "
         f"advertisement and phoned {session.organisation} to get information:\n\n"
         f"{session.ad_title}\n{session.ad_body}\n\n"
         "Judge ONLY the candidate's lines in the call below.\n\n"

@@ -52,3 +52,25 @@ def test_transcript_uses_exam_roles():
 def test_question_count_cannot_be_negative():
     with pytest.raises(ValidationError):
         ExaminerTurn(reply="Oui.", questions_in_last_message=-1)
+
+
+# ---------- Type or speak ----------
+
+from app.services.exam import SECTION_A_SECONDS, time_limit_for  # noqa: E402
+
+
+def test_speaking_is_always_five_minutes():
+    assert time_limit_for("speak", 900) == SECTION_A_SECONDS == 300
+
+
+@pytest.mark.parametrize("chosen", [600, 900, None])
+def test_typing_gets_the_chosen_limit(chosen):
+    assert time_limit_for("type", chosen) == chosen
+
+
+def test_marking_knows_whether_the_candidate_spoke_or_typed():
+    session = make_session()
+    session.mode = "speak"
+    assert "SPOKE" in assessment_instructions(session)
+    session.mode = "type"
+    assert "TYPED" in assessment_instructions(session)

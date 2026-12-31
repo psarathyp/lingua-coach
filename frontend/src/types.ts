@@ -136,13 +136,19 @@ export type ExamAd = {
   organisation: string
 }
 
+export type ExamMode = 'type' | 'speak'
+
 export type ExamStart = {
   session_id: number
   ad: ExamAd
   opening: string
+  mode: ExamMode
+  time_limit_seconds: number | null
 }
 
 export type ExamResult = {
+  mode: ExamMode
+  time_limit_seconds: number | null
   question_count: number
   questions_asked: string[]
   question_variety: number

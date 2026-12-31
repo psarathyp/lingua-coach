@@ -19,16 +19,96 @@
   gap: 8px;
 }
 
-.exam-timed {
+.exam-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.exam-mode {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  text-align: left;
+}
+
+.exam-mode span {
+  color: var(--text-soft);
+}
+
+.exam-mode.active {
+  border-color: var(--violet);
+  background: var(--violet-wash);
+}
+
+.exam-mode:disabled {
+  opacity: 0.5;
+}
+
+.exam-limits {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
-.exam-timed input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--violet);
+/* Speaking: one big microphone button. */
+.speak-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.mic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 999px;
+  background: var(--violet);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.mic:disabled {
+  opacity: 0.55;
+}
+
+.mic-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.mic.recording {
+  background: var(--red-pen);
+  box-shadow: 0 0 0 6px var(--red-wash);
+}
+
+.mic.recording .mic-dot {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(0.6);
+  }
+}
+
+.speak-hint {
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.speak-controls .exam-hangup {
+  align-self: flex-end;
 }
 
 .exam-start,
@@ -263,6 +343,10 @@
 }
 
 @media (max-width: 640px) {
+  .exam-modes {
+    grid-template-columns: 1fr;
+  }
+
   .exam-meters {
     grid-template-columns: 1fr;
   }
